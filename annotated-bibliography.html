@@ -38,7 +38,7 @@
       <div class="wrap">
       <h1>Annotated Bibliography</h1>
       <p class="subtitle">The resources behind Redline, grouped by theme, with one annotation per theme.</p>
-      <p class="page-meta label"><span><b>Page 5 of 5</b></span><span>21 sources</span><span>APA 7</span></p>
+      <p class="page-meta label"><span><b>Page 5 of 5</b></span><span>19 sources</span><span>APA 7</span></p>
       </div>
       <div class="head-rule" aria-hidden="true"></div>
     </header>
@@ -57,47 +57,43 @@
         <section class="sec" id="cost-and-ownership-data" aria-labelledby="cost-and-ownership-data-h">
           <h2 id="cost-and-ownership-data-h">Cost and Ownership Data</h2>
           <div class="annotation">
-            <p>These sources defined what &ldquo;cost to own&rdquo; means and gave me something to check Redline against. AAA&rsquo;s annual <em>Your Driving Costs</em> study set the category structure. It splits ownership into depreciation, fuel, insurance, maintenance and repairs, and fees, and its per-mile maintenance figures became the baseline that Redline scales by brand. Edmunds&rsquo; True Cost to Own was the closest existing tool and the benchmark for validation. Studying where it falls short for used cars, especially its national averages and its focus on newer models, clarified what Redline needed to do differently.</p>
-            <p>The Insurance Information Institute supplied average premiums and the factors that move them, which shaped the insurance model. Austin Reese&rsquo;s Craigslist listings dataset was the only public source large enough to fit depreciation curves by model, age and mileage. Filtered to the Pacific Northwest, it also showed how differently trucks and luxury sedans hold their value here.</p>
+            <p>These sources defined what &ldquo;cost to own&rdquo; means and supplied the numbers no free government API has. AAA&rsquo;s annual <em>Your Driving Costs</em> study set Redline&rsquo;s category structure, and its figures by vehicle class became the insurance, maintenance and repair factors in the cost model. It is also why Redline spreads wear items like tires and brakes over the miles that wear them out instead of dropping them into one year.</p>
+            <p>MarketCheck&rsquo;s listings data gives each trim a typical Washington market value adjusted for mileage, which is where the value-you-lose estimate starts and how Redline notices when an asking price is above market. Edmunds&rsquo; True Cost to Own was the closest existing tool. Studying where it falls short for used cars, mainly national averages and a focus on newer models, clarified what Redline needed to do differently.</p>
           </div>
           <h3 class="sources-title">Sources</h3>
           <ul class="sources" aria-label="Sources for Cost and Ownership Data, APA, alphabetical">
             <li>American Automobile Association. (2025). <em>Your driving costs: 2025 edition</em> [Brochure]. <a href="https://newsroom.aaa.com/wp-content/uploads/2025/09/AAA-Brochure-Your-Driving-Cost-9.2025.pdf">https://newsroom.aaa.com/wp-content/uploads/2025/09/AAA-Brochure-Your-Driving-Cost-9.2025.pdf</a></li>
             <li>Edmunds. (n.d.). <em>True cost to own (TCO)</em>. Retrieved November 12, 2026, from <a href="https://www.edmunds.com/tco.html">https://www.edmunds.com/tco.html</a></li>
-            <li>Insurance Information Institute. (n.d.). <em>Facts + statistics: Auto insurance</em>. Retrieved October 8, 2026, from <a href="https://www.iii.org/fact-statistic/facts-statistics-auto-insurance">https://www.iii.org/fact-statistic/facts-statistics-auto-insurance</a></li>
-            <li>Reese, A. (2021). <em>Used cars dataset: Vehicles listings from Craigslist.org</em> [Data set]. Kaggle. <a href="https://www.kaggle.com/datasets/austinreese/craigslist-carstrucks-data">https://www.kaggle.com/datasets/austinreese/craigslist-carstrucks-data</a></li>
+            <li>MarketCheck. (n.d.). <em>Cars API documentation</em>. Retrieved November 5, 2026, from <a href="https://docs.marketcheck.com/docs/api/cars">https://docs.marketcheck.com/docs/api/cars</a></li>
           </ul>
         </section>
-
         <section class="sec" id="government-vehicle-data" aria-labelledby="government-vehicle-data-h">
           <h2 id="government-vehicle-data-h">Government Vehicle Data</h2>
           <div class="annotation">
-            <p>Public data is what makes Redline possible without paid licenses, and it is what makes the estimates specific to one car in one place. The EPA and Department of Energy fuel economy dataset is the backbone of the vehicle catalog: it supplies the trim list, fuel type and combined MPG for every model Redline covers. NHTSA&rsquo;s vPIC API turns a VIN into an exact vehicle, and its recall and complaint data feeds both the recall flags and the repair-risk model. The EIA&rsquo;s weekly gasoline prices keep fuel estimates current for Washington instead of the national average.</p>
-            <p>The Washington sources are where Redline differs most from national tools. The Department of Revenue&rsquo;s location-based sales tax rates and its guidance on the regional transit authority tax, the Department of Licensing&rsquo;s tab fee schedule, and Sound Transit&rsquo;s explanation of the motor vehicle excise tax together let Redline calculate taxes and registration for any Washington ZIP code. They also explained why two buyers of the same car can owe very different amounts.</p>
+            <p>Public data is what makes the estimates specific to one car in one place. FuelEconomy.gov&rsquo;s web services supply the combined MPG for every trim, looked up live by its EPA id. NHTSA&rsquo;s APIs do the most work: recalls by vehicle, owner complaints sorted into categories for the reliability score, and vPIC to turn a VIN into an exact trim. The EIA&rsquo;s open data API provides Washington&rsquo;s weekly regular gas price, so fuel estimates follow local prices instead of the national average.</p>
+            <p>The Washington sources are where Redline differs most from national tools. The Department of Revenue&rsquo;s sales tax rates and its guidance on the regional transit authority tax, RCW 82.08.020&rsquo;s extra 0.3% tax on motor vehicles, the Department of Licensing&rsquo;s tab fees, and Sound Transit&rsquo;s explanation of the car-tab tax together let Redline compute taxes and registration for any Washington ZIP code. They also explain why two buyers of the same car can owe very different amounts.</p>
           </div>
           <h3 class="sources-title">Sources</h3>
           <ul class="sources" aria-label="Sources for Government Vehicle Data, APA, alphabetical">
             <li>National Highway Traffic Safety Administration. (n.d.-a). <em>NHTSA datasets and APIs</em>. Retrieved October 2, 2026, from <a href="https://www.nhtsa.gov/nhtsa-datasets-and-apis">https://www.nhtsa.gov/nhtsa-datasets-and-apis</a></li>
             <li>National Highway Traffic Safety Administration. (n.d.-b). <em>vPIC: Vehicle product information catalog API</em>. Retrieved October 2, 2026, from <a href="https://vpic.nhtsa.dot.gov/api/">https://vpic.nhtsa.dot.gov/api/</a></li>
             <li>Sound Transit. (n.d.). <em>Motor vehicle excise tax</em>. Retrieved October 20, 2026, from <a href="https://soundtransit.org/MVET">https://soundtransit.org/MVET</a></li>
-            <li>U.S. Department of Energy &amp; U.S. Environmental Protection Agency. (n.d.). <em>Download fuel economy data</em> [Data set]. fueleconomy.gov. Retrieved September 30, 2026, from <a href="https://www.fueleconomy.gov/feg/download.shtml">https://www.fueleconomy.gov/feg/download.shtml</a></li>
-            <li>U.S. Energy Information Administration. (n.d.). <em>Gasoline and diesel fuel update</em>. Retrieved November 17, 2026, from <a href="https://www.eia.gov/petroleum/gasdiesel/">https://www.eia.gov/petroleum/gasdiesel/</a></li>
+            <li>U.S. Department of Energy &amp; U.S. Environmental Protection Agency. (n.d.). <em>Web services</em>. fueleconomy.gov. Retrieved September 30, 2026, from <a href="https://www.fueleconomy.gov/feg/ws/index.shtml">https://www.fueleconomy.gov/feg/ws/index.shtml</a></li>
+            <li>U.S. Energy Information Administration. (n.d.). <em>Open data</em>. Retrieved November 17, 2026, from <a href="https://www.eia.gov/opendata/">https://www.eia.gov/opendata/</a></li>
             <li>Washington State Department of Licensing. (n.d.). <em>Calculate vehicle tab fees</em>. Retrieved October 20, 2026, from <a href="https://www.dol.wa.gov/vehicleregistration/fees.html">https://www.dol.wa.gov/vehicleregistration/fees.html</a></li>
             <li>Washington State Department of Revenue. (n.d.-a). <em>Regional transit authority (RTA) tax</em>. Retrieved October 20, 2026, from <a href="https://dor.wa.gov/taxes-rates/other-taxes/regional-transit-authority-rta-tax">https://dor.wa.gov/taxes-rates/other-taxes/regional-transit-authority-rta-tax</a></li>
             <li>Washington State Department of Revenue. (n.d.-b). <em>Sales &amp; use tax rates</em>. Retrieved October 20, 2026, from <a href="https://dor.wa.gov/taxes-rates/sales-use-tax-rates">https://dor.wa.gov/taxes-rates/sales-use-tax-rates</a></li>
+            <li>Washington State Legislature. (n.d.). <em>RCW 82.08.020: Tax imposed: Retail sales</em>. Retrieved October 20, 2026, from <a href="https://app.leg.wa.gov/rcw/default.aspx?cite=82.08.020">https://app.leg.wa.gov/rcw/default.aspx?cite=82.08.020</a></li>
           </ul>
         </section>
-
         <section class="sec" id="web-development" aria-labelledby="web-development-h">
           <h2 id="web-development-h">Web Development</h2>
           <div class="annotation">
-            <p>These resources shaped how Redline was built and tested. The Next.js documentation guided the core architecture decisions: server-rendered result pages, route handlers for the estimate and VIN APIs, and caching per car and ZIP code. The Supabase documentation covered the database schema, authentication and the row-level security policies that protect saved cars, and Vercel&rsquo;s documentation covered deployment, preview builds for every pull request and environment variables.</p>
-            <p>Quality came from the rest. WCAG 2.2 set the accessibility bar, and Deque&rsquo;s axe-core enforced it automatically in CI. Vitest and Playwright made the cost model and the main user flows testable on every change. Nielsen&rsquo;s usability heuristics structured my reviews of each prototype, and Brooke&rsquo;s System Usability Scale gave the usability sessions a standard, comparable score.</p>
+            <p>These resources shaped how Redline was built and tested. The Next.js documentation guided the App Router structure, the route handlers behind <code>/api/estimate</code> and <code>/api/vin</code>, the data cache and self-hosted fonts. The Supabase documentation covered the schema and the row-level security policies that keep reference tables public-read and cache tables server-only, and Vercel&rsquo;s documentation covered deployment and server-side environment variables.</p>
+            <p>Quality came from the rest. Vitest made the cost model, normalizers and share links testable on every change, and Playwright powers the script that captures every screen at phone and desktop width. WCAG 2.2 set the accessibility bar, including the rule that red never carries meaning alone, and Nielsen&rsquo;s usability heuristics structured my reviews of each screen and state.</p>
           </div>
           <h3 class="sources-title">Sources</h3>
           <ul class="sources" aria-label="Sources for Web Development, APA, alphabetical">
-            <li>Brooke, J. (1996). SUS: A &ldquo;quick and dirty&rdquo; usability scale. In P. W. Jordan, B. Thomas, B. A. Weerdmeester, &amp; I. L. McClelland (Eds.), <em>Usability evaluation in industry</em> (pp. 189&ndash;194). Taylor &amp; Francis.</li>
-            <li>Deque Systems. (n.d.). <em>axe-core</em> [Computer software]. GitHub. Retrieved November 3, 2026, from <a href="https://github.com/dequelabs/axe-core">https://github.com/dequelabs/axe-core</a></li>
             <li>Microsoft. (n.d.). <em>Playwright documentation</em>. Retrieved November 3, 2026, from <a href="https://playwright.dev/docs/intro">https://playwright.dev/docs/intro</a></li>
             <li>Nielsen, J. (2024). <em>10 usability heuristics for user interface design</em>. Nielsen Norman Group. <a href="https://www.nngroup.com/articles/ten-usability-heuristics/">https://www.nngroup.com/articles/ten-usability-heuristics/</a></li>
             <li>Supabase. (n.d.). <em>Supabase documentation</em>. Retrieved October 1, 2026, from <a href="https://supabase.com/docs">https://supabase.com/docs</a></li>

@@ -1,3 +1,3 @@
 # images
 
-App screenshots and figures for the portfolio go here. Every image needs descriptive `alt` text.
+Real screenshots of the Redline app (WebP, captured at 2x from the app repo in mock mode). Every image needs descriptive `alt` text.

@@ -22,14 +22,14 @@
   --red: #c8102e;          /* accent, 5.3:1, used sparingly */
   --red-tint: #f6e3e5;
 
-  /* Cost categories: one fixed order everywhere, validated for
-     CVD separation on --card. Always paired with a printed label. */
-  --c-dep: #2f63a8;   /* depreciation */
-  --c-fuel: #e0892a;  /* fuel */
-  --c-ins: #1f9a86;   /* insurance */
-  --c-mnt: #d9a400;   /* maintenance */
-  --c-rep: #b0508f;   /* repairs */
-  --c-tax: #4f8a2b;   /* taxes & registration */
+  /* Cost categories: the app's own palette. Grays ordered by darkness, so bars read
+     without hue; red is reserved for the biggest cost or a known risk, always labeled. */
+  --c-dep: #a0a5ad;   /* value you lose */
+  --c-fuel: #3a3f47;  /* fuel */
+  --c-ins: #6b717a;   /* insurance */
+  --c-mnt: #858b94;   /* maintenance */
+  --c-rep: #50565e;   /* repairs */
+  --c-tax: #cdd1d6;   /* taxes & registration */
 
   /* Type */
   --display: "Barlow Condensed", "Arial Narrow", sans-serif;
@@ -237,7 +237,9 @@ figcaption.caption { margin-top: var(--s-3); display: flex; justify-content: spa
 .seg:focus-visible { outline-offset: 2px; }
 .dep { --c: var(--c-dep); } .fuel { --c: var(--c-fuel); } .ins { --c: var(--c-ins); }
 .mnt { --c: var(--c-mnt); } .rep { --c: var(--c-rep); } .tax { --c: var(--c-tax); }
-.fuel.seg, .mnt.seg { color: var(--ink); }
+.dep.seg, .mnt.seg, .tax.seg { color: var(--ink); }
+.seg.is-big, .yseg.is-big { --c: var(--red); color: #fff; }
+.swatch.is-big { --c: var(--red); }
 
 .swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; background: var(--c); flex: none; }
 
@@ -524,7 +526,7 @@ pre.code ::selection { background: var(--paper); color: var(--ink); }
   .app-body { grid-template-columns: 1fr; }
   .app-side { border-left: 0; border-top: 1px solid var(--line); grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .app-side .side-title { grid-column: 1 / -1; }
-  .step { grid-template-columns: 1fr; gap: var(--s-4); }
+  .step { grid-template-columns: minmax(0, 1fr); gap: var(--s-4); }
   .arch { grid-template-columns: 1fr; grid-template-rows: none; }
   .arch > * { grid-area: auto !important; }
   .wire { height: 3rem; }
@@ -693,8 +695,8 @@ body {
 
 /* ---- The peak: the gap, set as large as it feels ---- */
 .peak { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s-4) var(--s-7); align-items: end; margin-bottom: var(--s-7); }
-.peak-num { font-family: var(--display); font-weight: 700; font-size: clamp(5rem, 16vw, 13rem); line-height: 0.78; letter-spacing: -0.03em; color: var(--red); font-variant-numeric: tabular-nums; }
-.peak p { color: var(--ink-2); font-size: var(--fs-lead); line-height: 1.45; max-width: 36ch; padding-bottom: 0.4rem; }
+.peak .peak-num { font-family: var(--display); font-weight: 700; font-size: clamp(5rem, 16vw, 13rem); line-height: 0.78; letter-spacing: -0.03em; color: var(--red); font-variant-numeric: tabular-nums; }
+.peak p:not(.peak-num) { color: var(--ink-2); font-size: var(--fs-lead); line-height: 1.45; max-width: 36ch; padding-bottom: 0.4rem; }
 .peak p strong { color: var(--ink); }
 
 /* Bars fill in when they reach the viewport (only once JS is running) */
@@ -772,7 +774,7 @@ body {
 .yseg { background: var(--c); transition: opacity 200ms var(--ease-out); }
 .yseg + .yseg { border-top: 1px solid rgba(255,255,255,0.6); }
 .yseg:last-child { border-radius: 0 0 2px 2px; }
-.yseg.rep { --c: var(--red); }
+
 .ycap { border: 1.5px dashed var(--red); border-bottom: 0; border-radius: 4px 4px 0 0; }
 .ycap + .yseg { border-top: 0; }
 .ytotal { position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); font-weight: 600; font-size: 0.85rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
@@ -784,7 +786,7 @@ body {
 .ytable summary { cursor: pointer; font-weight: 600; font-size: var(--fs-small); width: fit-content; }
 .ytable summary:hover { text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: 3px; }
 .ytable[open] summary { margin-bottom: var(--s-3); }
-.ychart .legend-row li .swatch.rep { background: var(--red); }
+
 .js .yplot[data-reveal] .ystack { transform: scaleY(0); transition: transform 900ms var(--ease-out); transition-delay: calc(var(--i) * 90ms); }
 .js .yplot[data-reveal].is-in .ystack { transform: scaleY(1); }
 .js .yplot[data-reveal] .ytotal { opacity: 0; transition: opacity 400ms var(--ease-out); transition-delay: calc(700ms + var(--i) * 90ms); }
@@ -794,3 +796,26 @@ body {
 
 /* Gauge readout sits under the track on the right, clear of the title */
 .gauge-read { bottom: auto; top: calc(100% + 12px); }
+
+/* ---- Real screenshots of the app ---- */
+.screen { display: block; width: 100%; height: auto; background: #f4f5f7; }
+.device .screen { border-radius: 0; }
+.shot-pair { position: relative; padding-right: clamp(0px, 9vw, 130px); }
+.shot-pair .phone {
+  position: absolute; right: 0; bottom: -2.5rem; width: clamp(150px, 19vw, 260px);
+  border-radius: 26px; padding: 8px; background: #0b0c0e; box-shadow: 0 2px 4px rgba(0,0,0,0.3), 0 30px 60px -20px rgba(0,0,0,0.7);
+  border: 1px solid rgba(245,244,240,0.18);
+}
+.shot-pair .phone img { border-radius: 19px; display: block; width: 100%; height: auto; }
+.stage .shot-pair + .caption { margin-top: calc(2.5rem + var(--s-4)); }
+.step .device img, .sec .device img { display: block; }
+.tile-label { display: inline-flex; align-items: center; gap: 0.35rem; font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--red); }
+.rel { display: inline-flex; align-items: baseline; gap: 0.35rem; font-size: var(--fs-small); color: var(--muted); }
+.rel b { font-family: var(--display); font-weight: 700; font-size: 1.35rem; color: var(--ink); line-height: 1; }
+.rel.is-risk b { color: var(--red); }
+.best-tag { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: #fff; background: var(--red); padding: 0.2rem 0.45rem; border-radius: 3px; vertical-align: 0.3em; margin-left: var(--s-2); white-space: nowrap; }
+.cbar.is-winner .cbar-total::after { content: none; }
+@media (max-width: 640px) { .shot-pair { padding-right: 0; } .shot-pair .phone { display: none; } .stage .shot-pair + .caption { margin-top: var(--s-4); } }
+.steps > li, .step > * { min-width: 0; }
+.step { grid-template-columns: minmax(0, 1fr); gap: var(--s-4); } .step-copy { max-width: 66ch; } .steps { gap: var(--s-8); }
+.peak .peak-num { padding-top: 0.12em; }

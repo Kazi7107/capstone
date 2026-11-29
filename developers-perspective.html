@@ -36,9 +36,9 @@
   <main id="main">
     <header class="page-head">
       <div class="wrap">
-      <h1>Developer's Perspective</h1>
-      <p class="subtitle">How Redline was built, organized by theme from requirements to next steps.</p>
-      <p class="page-meta label"><span><b>Page 3 of 5</b></span><span>12 min read</span></p>
+        <h1>Developer's Perspective</h1>
+        <p class="subtitle">How Redline was built, organized by theme from requirements to next steps.</p>
+        <p class="page-meta label"><span><b>Page 3 of 5</b></span><span>12 min read</span></p>
       </div>
       <div class="head-rule" aria-hidden="true"></div>
     </header>
@@ -61,223 +61,195 @@
         <section class="sec" id="requirements-and-stakeholders" aria-labelledby="requirements-and-stakeholders-h">
           <h2 id="requirements-and-stakeholders-h">Requirements and Stakeholders</h2>
           <div class="prose">
-            <p class="lead">Redline started from one person: a first-time buyer comparing used listings on a phone, with a budget and no way to see past the price.</p>
-            <p>Before writing code I interviewed five recent or active used car buyers in the Seattle area and asked them to walk me through their last purchase. Every one of them compared cars on price and mileage. None had estimated insurance before test-driving, and three were surprised by their first registration renewal. Those interviews shaped the stakeholders and requirements below.</p>
+            <p class="lead">Redline is built for one person: a Washington buyer comparing a few used listings, often on a phone, who wants to know which car is actually cheaper to own.</p>
+            <p>That person doesn&rsquo;t want a spreadsheet or a sign-up. They want a number they can trust, a reason behind it, and a warning if the car they like has a known expensive problem. Everything below follows from that.</p>
           </div>
           <div class="table-scroll">
             <table class="data">
               <caption>Stakeholders and what each one needs from Redline.</caption>
               <thead><tr><th scope="col">Stakeholder</th><th scope="col">Need</th></tr></thead>
               <tbody>
-                <tr><th scope="row">Used car buyers in Washington</th><td>A trustworthy 5-year cost for a specific car, fast, on a phone, without signing up.</td></tr>
-                <tr><th scope="row">People helping them decide</th><td>Parents, partners and mechanics who need to see the same numbers through a shared link.</td></tr>
-                <tr><th scope="row">Capstone faculty and reviewers</th><td>A complete, documented, deployed project with a defensible method.</td></tr>
-                <tr><th scope="row">Public data providers</th><td>Use that respects their terms, rate limits and attribution requirements.</td></tr>
+                <tr><th scope="row">Used car buyers in Washington</th><td>A trustworthy 5-year cost for specific cars, fast, on a phone, with no account.</td></tr>
+                <tr><th scope="row">People helping them decide</th><td>Parents, partners and mechanics who need to see the same comparison through a link.</td></tr>
+                <tr><th scope="row">Capstone faculty and reviewers</th><td>A complete, documented, deployed project with a method that can be checked.</td></tr>
+                <tr><th scope="row">Public data providers</th><td>Use that respects their limits: cached responses, server-side keys and attribution.</td></tr>
               </tbody>
             </table>
           </div>
           <h3>Functional requirements</h3>
           <ul class="ticks">
-            <li><span>Look up a car by year, make, model and trim, or by VIN.</span></li>
-            <li><span>Estimate all six costs over five years and show the total, monthly and yearly figures.</span></li>
-            <li><span>Let the user change mileage, ZIP code, driver profile and ownership length, and recalculate instantly.</span></li>
-            <li><span>Compare up to three cars on one scale.</span></li>
-            <li><span>Show recalls and known issues, and fold expected repairs into the estimate.</span></li>
-            <li><span>Save cars to an account and share any result as a link.</span></li>
+            <li><span>Add up to three cars by year, make, model and trim, or by VIN, with mileage, asking price, ZIP and annual miles.</span></li>
+            <li><span>Estimate six costs per year for five years, as ranges where the inputs are uncertain.</span></li>
+            <li><span>Show a 5-year and 1-year total, a monthly figure, the biggest cost, a reliability score and a best-value pick with a reason.</span></li>
+            <li><span>Explain every number: method, sources, and when each source was last pulled.</span></li>
+            <li><span>Give each car a detail page: risk flags, year-by-year costs, maintenance schedule, recalls and complaints.</span></li>
+            <li><span>Make every comparison shareable as a URL.</span></li>
           </ul>
           <h3>Non-functional requirements</h3>
           <ul class="ticks">
-            <li><span><strong>Fast:</strong> a result in under one second on a mid-range phone over 4G.</span></li>
-            <li><span><strong>Accessible:</strong> WCAG 2.2 AA, with every chart backed by a table.</span></li>
-            <li><span><strong>Transparent:</strong> every figure names its source and when it was last updated.</span></li>
-            <li><span><strong>Free to run:</strong> stays inside the free tiers of Vercel, Supabase and GitHub Actions.</span></li>
+            <li><span><strong>Fast:</strong> the total appears before the full breakdown finishes loading.</span></li>
+            <li><span><strong>Resilient:</strong> if a government API is down, the page still works and says which number is paused.</span></li>
+            <li><span><strong>Accessible:</strong> red never carries meaning alone, every chart has text or a table, and reduced motion is respected.</span></li>
+            <li><span><strong>Honest:</strong> if Redline doesn&rsquo;t have enough data on a car, it says so and leaves it out instead of guessing.</span></li>
+            <li><span><strong>Secure:</strong> API keys stay on the server, and every database table has row-level security.</span></li>
           </ul>
         </section>
 
         <section class="sec" id="architecture" aria-labelledby="architecture-h">
           <h2 id="architecture-h">Architecture</h2>
           <div class="prose">
-            <p>Redline is a Next.js app on Vercel backed by a Supabase PostgreSQL database. Ingestion jobs on GitHub Actions keep the database fresh. The design goal was simple: <strong>the expensive work happens ahead of time</strong>, so a request only does lookups and arithmetic.</p>
+            <p>Redline is a Next.js 15 app (App Router, TypeScript) on Vercel, with Supabase PostgreSQL behind it. The rule that shaped everything: <strong>pages never talk to a data source directly.</strong> They call one module, <code>lib/data</code>, which fetches the inputs, runs the cost model and returns one response shape.</p>
           </div>
           <figure aria-labelledby="fig-arch-cap">
             <div class="arch">
-              <div class="node a-browser">
-                <span class="label">Client</span>
-                <h4>Browser</h4>
-                <ul><li>React UI, mobile first</li><li>State lives in the URL</li><li>Recalculates locally as you edit</li></ul>
-              </div>
+              <div class="node a-browser"><span class="label">Client</span><h4>Browser</h4><ul><li>React 19 components</li><li>The comparison lives in the URL</li><li>Asks for the summary, then the full breakdown</li></ul></div>
               <div class="wire a-w1" aria-hidden="true"><svg viewBox="0 0 48 14" preserveAspectRatio="none"><path d="M0 7h46M40 2l6 5-6 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span>HTTPS</span></div>
-              <div class="node is-core a-next">
-                <span class="label">Vercel</span>
-                <h4>Next.js App Router</h4>
-                <ul><li>Server-rendered result pages</li><li><code>/api/estimate</code>, <code>/api/vin</code></li><li><code>lib/cost-model</code>, shared with the client</li><li>Cached for 24 hours per car and ZIP</li></ul>
-              </div>
+              <div class="node is-core a-next"><span class="label">Vercel</span><h4>Next.js App Router</h4><ul><li><code>/</code>, <code>/compare</code>, <code>/car/[id]</code>, <code>/methodology</code></li><li><code>/api/estimate</code> (summary, full), <code>/api/vin</code></li><li><code>lib/data</code>: the one entry point</li><li><code>lib/cost</code>: pure math, no I/O</li></ul></div>
               <div class="wire a-w2" aria-hidden="true"><svg viewBox="0 0 48 14" preserveAspectRatio="none"><path d="M0 7h46M40 2l6 5-6 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span>SQL</span></div>
-              <div class="node a-db">
-                <span class="label">Supabase</span>
-                <h4>PostgreSQL</h4>
-                <ul><li><code>vehicles</code></li><li><code>fuel_economy</code></li><li><code>depreciation_curves</code></li><li><code>insurance_factors</code></li><li><code>maintenance_items</code></li><li><code>repair_risks</code></li><li><code>wa_tax_rates</code></li><li><code>saved_cars</code> (row-level security)</li><li>Auth for saved cars</li></ul>
-              </div>
-              <div class="wire a-w4" aria-hidden="true"><svg viewBox="0 0 48 14" preserveAspectRatio="none"><path d="M0 7h46M40 2l6 5-6 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span>Upsert</span></div>
-              <div class="node a-ing">
-                <span class="label">GitHub Actions</span>
-                <h4>Ingestion jobs</h4>
-                <ul><li>TypeScript scripts on a schedule</li><li>Weekly: fuel prices</li><li>Monthly: recalls, complaints</li><li>Quarterly: tax rates</li></ul>
-              </div>
+              <div class="node a-db"><span class="label">Supabase</span><h4>PostgreSQL</h4><ul><li>Reference, public read:</li><li><code>vehicle_models</code>, <code>vehicle_trims</code></li><li><code>risk_flags</code>, <code>aaa_cost_factors</code></li><li><code>wa_tax_rates</code>, <code>wa_zip_locations</code></li><li><code>wa_registration_fees</code></li><li>Cache, server only:</li><li><code>nhtsa_cache</code>, <code>fueleconomy_cache</code></li><li><code>gas_price_cache</code>, <code>marketcheck_cache</code></li><li><code>vin_decode_cache</code>, <code>api_usage</code></li><li>Row-level security on every table</li></ul></div>
+              <div class="wire a-w4" aria-hidden="true"><svg viewBox="0 0 48 14" preserveAspectRatio="none"><path d="M0 7h46M40 2l6 5-6 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span>Cache</span></div>
+              <div class="node a-ing"><span class="label">lib/sources</span><h4>API clients</h4><ul><li>Timeouts on every call</li><li>Normalizers, unit tested</li><li>Refresh after: MPG 30 days, NHTSA 1 day, gas 12 hours</li><li>Failure: fall back, mark as paused</li></ul></div>
               <div class="wire a-w3" aria-hidden="true"><svg viewBox="0 0 48 14" preserveAspectRatio="none"><path d="M0 7h46M40 2l6 5-6 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span>Fetch</span></div>
-              <div class="node is-ext a-src">
-                <span class="label">Public data</span>
-                <h4>Sources</h4>
-                <ul><li>EPA fuel economy</li><li>NHTSA vPIC and recalls</li><li>EIA gas prices</li><li>WA DOR and DOL</li></ul>
-              </div>
+              <div class="node is-ext a-src"><span class="label">Public data</span><h4>Sources</h4><ul><li>FuelEconomy.gov</li><li>NHTSA recalls, complaints, vPIC</li><li>EIA weekly gas prices</li><li>MarketCheck listings</li></ul></div>
             </div>
-            <figcaption class="caption" id="fig-arch-cap"><span class="label">Fig. 03 &middot; System architecture</span><span class="label">Requests flow from the browser; data flows in from public sources</span></figcaption>
+            <figcaption class="caption" id="fig-arch-cap"><span class="label">Fig. 01 &middot; System architecture</span><span class="label">Requests flow from the browser; data flows in from public APIs</span></figcaption>
           </figure>
           <div class="prose">
-            <p>Two decisions shaped the rest. First, the cost model is a <strong>pure TypeScript module with no I/O</strong>. The server runs it to render a shareable result page, and the browser runs the same code when the user drags the mileage slider, so edits feel instant and both sides always agree. Second, <strong>the URL is the state</strong>. Car, price, mileage, ZIP and assumptions are all query parameters, so every result can be bookmarked or shared, and the back button works the way people expect.</p>
-            <p>Supabase handles both the reference data and user accounts. Reference tables are read-only to the public role, and <code>saved_cars</code> uses row-level security so each user can only read and write their own rows.</p>
+            <p><code>lib/data</code> picks a <code>DataSource</code>: the live one, or a mock built from the same reference data. Both implement the same interface and return the same <code>EstimateResponse</code>, so every page, component and test runs unchanged on either. Tests always use the mock; demos can too, with an artificial delay that keeps the loading states honest.</p>
+            <p><code>/api/estimate</code> has two stages. The results page asks for <code>stage=summary</code> first, so totals appear right away, then for <code>stage=full</code> with the breakdown, recalls and complaints. And because the whole comparison is encoded in the URL, a shared link rebuilds the exact same screen.</p>
           </div>
         </section>
 
         <section class="sec" id="data-sources-and-pipeline" aria-labelledby="data-sources-and-pipeline-h">
           <h2 id="data-sources-and-pipeline-h">Data Sources and Pipeline</h2>
-          <div class="prose">
-            <p>No single dataset knows what a used car costs to own, so Redline combines public sources, each answering one part of the question.</p>
-          </div>
+          <div class="prose"><p>No single dataset knows what a used car costs to own, so Redline combines live APIs with reference tables, each answering one part of the question.</p></div>
           <div class="table-scroll">
             <table class="data">
-              <caption>Data sources, what each provides, and how often Redline refreshes it.</caption>
-              <thead><tr><th scope="col">Source</th><th scope="col">Used for</th><th scope="col">Refresh</th></tr></thead>
+              <caption>What each source provides and how long Redline keeps it before refreshing.</caption>
+              <thead><tr><th scope="col">Data</th><th scope="col">Source</th><th scope="col">Refresh</th></tr></thead>
               <tbody>
-                <tr><th scope="row">EPA / DOE fuel economy data</th><td>Combined MPG, fuel type and the trim list for 2010&ndash;2024 models</td><td>Yearly</td></tr>
-                <tr><th scope="row">NHTSA vPIC API</th><td>Decoding a VIN to year, make, model and trim</td><td>On request, cached</td></tr>
-                <tr><th scope="row">NHTSA recalls and complaints</th><td>Open recalls per VIN; complaint rates by component for repair risk</td><td>Monthly</td></tr>
-                <tr><th scope="row">EIA retail gasoline prices</th><td>Washington regular, premium and diesel prices</td><td>Weekly</td></tr>
-                <tr><th scope="row">WA Department of Revenue</th><td>Sales tax rate for every Washington location</td><td>Quarterly</td></tr>
-                <tr><th scope="row">WA Department of Licensing, Sound Transit</th><td>Registration fees and the RTA car-tab tax schedule</td><td>Yearly</td></tr>
-                <tr><th scope="row">Used listings dataset (Kaggle)</th><td>Fitting depreciation curves by model, age and mileage</td><td>One-time fit</td></tr>
-                <tr><th scope="row">AAA, Insurance Information Institute</th><td>Baselines for maintenance and insurance, scaled per vehicle</td><td>Yearly</td></tr>
+                <tr><th scope="row">Combined MPG per trim</th><td>FuelEconomy.gov, by each trim&rsquo;s EPA id</td><td>30 days</td></tr>
+                <tr><th scope="row">Recalls</th><td>NHTSA recalls by vehicle</td><td>1 day</td></tr>
+                <tr><th scope="row">Owner complaints by category</th><td>NHTSA complaints, sorted into 11 categories by component</td><td>1 day</td></tr>
+                <tr><th scope="row">VIN decode</th><td>NHTSA vPIC, matched to the catalog</td><td>1 year</td></tr>
+                <tr><th scope="row">Gas price</th><td>EIA weekly Washington regular</td><td>12 hours</td></tr>
+                <tr><th scope="row">Market value</th><td>MarketCheck typical Washington listing, adjusted for mileage</td><td>1 day</td></tr>
+                <tr><th scope="row">Insurance, maintenance, repair factors</th><td>AAA Your Driving Costs, by vehicle class</td><td>Yearly</td></tr>
+                <tr><th scope="row">Sales tax, RTA district, fees</th><td>Washington DOR and DOL</td><td>Quarterly</td></tr>
               </tbody>
             </table>
           </div>
           <ol class="pipeline">
-            <li><strong>Extract</strong>Download files and call APIs, keeping every raw response in storage so a run can be replayed.</li>
-            <li><strong>Clean</strong>Normalize units and trim names, drop duplicates, and flag rows with impossible values.</li>
-            <li><strong>Match</strong>Join every source to one canonical <code>vehicle_id</code> by year, make, model and trim, with a reviewed alias table for names that don&rsquo;t line up.</li>
-            <li><strong>Load</strong>Run row-count and range checks, then upsert to Supabase in a single transaction. A failed check stops the load.</li>
+            <li><strong>Fetch</strong>Each API client calls one endpoint with a timeout and a source name, so failures are traceable.</li>
+            <li><strong>Normalize</strong>Pure functions turn raw responses into Redline&rsquo;s shapes: complaints into categories, recalls into plain sentences, VINs into a catalog trim.</li>
+            <li><strong>Cache</strong>Responses go into the cache tables with a refresh time. A fresh row is served without calling the API at all.</li>
+            <li><strong>Fall back</strong>If an API fails, Redline serves the last good value or the reference value, marked as paused with its date.</li>
           </ol>
           <div class="prose">
-            <p>Matching was the hardest stage. EPA calls a car a &ldquo;Civic 4Dr&rdquo;, NHTSA calls it a &ldquo;Civic&rdquo; with a body class, and listings call it whatever the seller typed. The alias table grew to about 2,300 reviewed entries, and it&rsquo;s the main reason the estimates match the right trim.</p>
+            <p>NHTSA needed the most care. It answers &ldquo;no results&rdquo; with an HTTP 400 instead of an empty list, and for some models, like the 2015 F-150, it has no complaints filed at all. The normalizer treats the first as zero recalls, and the second falls back to reference counts with a label saying so.</p>
           </div>
         </section>
 
         <section class="sec" id="the-5-year-cost-model" aria-labelledby="the-5-year-cost-model-h">
           <h2 id="the-5-year-cost-model-h">The 5-Year Cost Model</h2>
-          <div class="prose">
-            <p>Each category is estimated year by year, then summed. Fuel prices grow 2% a year; everything else is in today&rsquo;s dollars. The asking price is not a cost on its own: what you lose is the value the car sheds, which depreciation captures.</p>
-          </div>
+          <div class="prose"><p>The model lives in <code>lib/cost</code>: pure, deterministic functions with no network, database or React. It estimates each category for each of five years. Insurance and repairs come out as low&ndash;high ranges; the rest are single numbers.</p></div>
           <dl class="formulas">
-            <div><dt><span class="swatch dep"></span>Depreciation</dt><dd><code>price &times; (1 &minus; R(age+5, miles&#8325;) / R(age, miles&#8320;))</code><br>R is the share of original value a model keeps at a given age and mileage, fitted per model from listing data.</dd></div>
-            <div><dt><span class="swatch fuel"></span>Fuel</dt><dd><code>&Sigma; miles &divide; MPG &times; price(fuel type) &times; 1.02<sup>year</sup></code><br>Uses the EPA combined rating and the current Washington price for that fuel type.</dd></div>
-            <div><dt><span class="swatch ins"></span>Insurance</dt><dd><code>WA base &times; vehicle factor &times; driver factor &times; ZIP factor</code><br>The vehicle factor reflects class, value and repair cost; it eases slightly as the car ages.</dd></div>
-            <div><dt><span class="swatch mnt"></span>Maintenance</dt><dd><code>&Sigma; scheduled items due between today&rsquo;s odometer and year 5</code><br>Oil, tires, brakes, fluids and timing service, priced by brand.</dd></div>
-            <div><dt><span class="swatch rep"></span>Repairs</dt><dd><code>&Sigma; P(failure | age, miles) &times; repair cost</code><br>Failure rates come from NHTSA complaint counts by component, normalized by how many of that model were sold.</dd></div>
-            <div><dt><span class="swatch tax"></span>Taxes &amp; registration</dt><dd><code>price &times; local rate + &Sigma; yearly fees + RTA tax</code><br>The local rate includes the 0.3% motor vehicle sales tax; the RTA tax applies only inside the Sound Transit district.</dd></div>
+            <div><dt><span class="swatch dep"></span>Value you lose</dt><dd><code>value &times; class rate &times; resale factor &times; mileage &times; age taper</code><br>Starts at the lower of the asking price and market value. Class rates run 8&ndash;11% a year, tapering as the car ages. Paying over market counts as a loss in year 1.</dd></div>
+            <div><dt><span class="swatch fuel"></span>Fuel</dt><dd><code>miles &divide; (MPG &times; (1 &minus; 0.5%&middot;year)) &times; gas &times; 1.03<sup>year</sup></code><br>EPA combined MPG, losing a little efficiency each year, at the Washington price with 3% yearly growth.</dd></div>
+            <div><dt><span class="swatch ins"></span>Insurance</dt><dd><code>class range &times; luxury &times; age factor &times; 1.05<sup>year</sup></code><br>Full-coverage AAA averages by class, 30% more for German luxury, slowly cheaper past year 8 (floor 80%).</dd></div>
+            <div><dt><span class="swatch mnt"></span>Maintenance</dt><dd><code>(cost per mile &times; miles + fixed) &times; 1.04<sup>year</sup> &times; wear</code><br>Oil, rotations, tires, brakes, fluids and plugs spread over the miles that wear them out, plus a dated schedule for the detail page.</dd></div>
+            <div><dt><span class="swatch rep"></span>Repairs</dt><dd><code>class base &times; (odometer &divide; 100k)<sup>0.8</sup> &times; 1.15<sup>year</sup> &times; reliability</code><br>1% more per reliability point below 75, &times;1.25 past 10 years old, &times;1.45 for German luxury. Known risk flags add cost around their peak year.</dd></div>
+            <div><dt><span class="swatch tax"></span>Taxes &amp; registration</dt><dd><code>price &times; (local rate + 0.3%) + title + &Sigma; tabs + RTA</code><br>Sales tax for your ZIP plus Washington&rsquo;s 0.3% motor vehicle tax in year 1, then yearly tabs, plus the 1.1% RTA tax inside the Sound Transit district.</dd></div>
           </dl>
-          <pre class="code" tabindex="0" aria-label="Code sample: the estimate function"><code><span class="tk-c">// lib/cost-model/estimate.ts — pure, no I/O, runs on server and client</span>
-<span class="tk-k">export function</span> <span class="tk-f">estimate</span>(car: <span class="tk-n">Vehicle</span>, a: <span class="tk-n">Assumptions</span>, d: <span class="tk-n">RefData</span>): <span class="tk-n">Estimate</span> {
-  <span class="tk-k">const</span> years = <span class="tk-f">range</span>(a.years);
-  <span class="tk-k">const</span> odo = (y: <span class="tk-n">number</span>) =&gt; car.miles + a.milesPerYear * y;
+          <pre class="code" tabindex="0" aria-label="Code sample: how risk flags enter the repairs estimate"><code><span class="tk-c">// lib/cost/calculate.ts — repairs, one year of five</span>
+<span class="tk-k">const</span> mid = base * mileageFactor * growth * reliabilityFactor * oldCar * lux;
+<span class="tk-k">let</span> low = mid * RULES.repairLowFactor;    <span class="tk-c">// 0.65</span>
+<span class="tk-k">let</span> high = mid * RULES.repairHighFactor;  <span class="tk-c">// 1.55</span>
 
-  <span class="tk-k">const</span> lines = {
-    depreciation: <span class="tk-f">depreciation</span>(car, odo(a.years), d.curves),
-    fuel:         <span class="tk-f">sum</span>(years, y =&gt; (a.milesPerYear / car.mpg) * d.fuel[car.fuelType] * <span class="tk-n">1.02</span> ** y),
-    insurance:    <span class="tk-f">sum</span>(years, y =&gt; <span class="tk-f">premium</span>(car, a.driver, a.zip, y, d.insurance)),
-    maintenance:  <span class="tk-f">scheduledBetween</span>(car, odo(<span class="tk-n">0</span>), odo(a.years), d.maintenance),
-    repairs:      <span class="tk-f">expectedRepairs</span>(car, odo(<span class="tk-n">0</span>), odo(a.years), d.repairRisks),
-    taxes:        <span class="tk-f">salesTax</span>(car.price, a.zip, d.tax) + <span class="tk-f">sum</span>(years, y =&gt; <span class="tk-f">tabs</span>(car, a.zip, y, d.tax)),
-  };
-
-  <span class="tk-k">const</span> total = <span class="tk-f">sum</span>(Object.values(lines));
-  <span class="tk-k">return</span> { lines, total, perMonth: total / (a.years * <span class="tk-n">12</span>), asOf: d.asOf };
+<span class="tk-k">for</span> (<span class="tk-k">const</span> risk <span class="tk-k">of</span> facts.riskFlags) {
+  <span class="tk-c">// Spread the risk around its peak year: 50% at the peak, 25% either side.</span>
+  <span class="tk-k">const</span> distance = Math.<span class="tk-f">abs</span>(y + <span class="tk-n">1</span> - risk.peakYear);
+  <span class="tk-k">const</span> weight = distance === <span class="tk-n">0</span> ? <span class="tk-n">0.5</span> : distance === <span class="tk-n">1</span> ? <span class="tk-n">0.25</span> : <span class="tk-n">0</span>;
+  <span class="tk-k">const</span> expected = ((risk.costLow + risk.costHigh) / <span class="tk-n">2</span>) * risk.probability;
+  low += expected * weight * <span class="tk-n">0.5</span>;
+  high += risk.costHigh * weight;
 }</code></pre>
-          <p class="code-cap label"><span>The core estimate function</span><span>TypeScript</span></p>
+          <p class="code-cap label"><span>Why the Focus&rsquo;s year-2 cap is the tallest</span><span>TypeScript</span></p>
+          <h3>Reliability and best value</h3>
+          <div class="prose">
+            <p>The reliability score starts at 100 and subtracts three penalties: owner complaints per 10,000 cars sold (on a log scale, so popular cars aren&rsquo;t punished for volume), 2 points per recall, and an extra penalty when complaints pile up in the engine, transmission or hybrid system. It&rsquo;s clamped between 5 and 98 and labeled from &ldquo;Very reliable&rdquo; to &ldquo;Risky.&rdquo;</p>
+            <p>The best-value pick is the lowest 5-year midpoint. If two cars land within $300, which is noise given the ranges, the more reliable one wins. Redline needs at least two fully priced cars before it calls anything &ldquo;best,&rdquo; and it always writes out the reason.</p>
+          </div>
         </section>
 
         <section class="sec" id="front-end-and-ux" aria-labelledby="front-end-and-ux-h">
           <h2 id="front-end-and-ux-h">Front End and UX</h2>
-          <div class="prose">
-            <p>The interface has one job: put a single, believable number in front of someone and let them check how it was reached. Every design decision came back to that.</p>
+          <div class="prose"><p>The interface has one job: put a believable number in front of someone and let them check how it was reached.</p></div>
+          <figure aria-labelledby="fig-detail-cap">
+            <div class="device">
+            <div class="device-bar" aria-hidden="true"><span class="device-dots"><i></i><i></i><i></i></span><span class="device-url">redline.vercel.app/car/2015-ford-focus-se</span></div>
+            <img class="screen" src="images/app-detail-focus-full.webp" alt="The full detail page for the 2015 Ford Focus SE: total, reliability gauge, red transmission risk card, and the year-by-year stacked chart with dashed caps." width="2400" height="3000" loading="lazy" decoding="async">
           </div>
+            <figcaption class="caption" id="fig-detail-cap"><span class="label">Fig. 02 &middot; The car detail page</span><span class="label">Real screen, 1440px</span></figcaption>
+          </figure>
           <dl class="defs">
-            <div><dt>Lead with one number</dt><dd>The 5-year total is the largest thing on the page. The monthly figure sits next to it because that&rsquo;s how people budget.</dd></div>
-            <div><dt>Never color alone</dt><dd>The six categories use a palette tested for color-blind separation, and every bar is paired with labels and a table with the exact values.</dd></div>
-            <div><dt>Show the receipts</dt><dd>Every figure links to its source and shows when it was last updated. Assumptions sit beside the result, not behind a settings menu.</dd></div>
-            <div><dt>Mobile first</dt><dd>Most people shop on their phones, so layouts are designed at 375px first. The compare view becomes a table that scrolls sideways instead of shrinking.</dd></div>
-            <div><dt>No dark patterns</dt><dd>No sign-up wall, no lead forms, no dealer referrals. An account exists only to save cars.</dd></div>
-            <div><dt>Accessible by default</dt><dd>Semantic HTML, a visible focus state on every control, keyboard-reachable chart segments, and reduced motion respected.</dd></div>
+            <div><dt>Red means one thing at a time</dt><dd>Red is reserved for the best value, the biggest cost and risk flags, and it always comes with a label or an icon. Categories are grays ordered dark to light, so bars read without color.</dd></div>
+            <div><dt>No chart library</dt><dd>Every chart, gauge and bar is plain HTML and CSS. Labels stay readable at phone width, and there&rsquo;s no extra JavaScript to download.</dd></div>
+            <div><dt>Show the receipts</dt><dd>Every line has a &ldquo;How we got this number&rdquo; sheet with the method, the sources and when each was pulled.</dd></div>
+            <div><dt>Phone first</dt><dd>On desktop, cars sit in columns. On phones they become swipeable cards with tabs, so nothing shrinks to fit.</dd></div>
+            <div><dt>Every state designed</dt><dd>Empty, loading, error, not enough data, stale price and 404 each have their own screen, collected in a design-review gallery.</dd></div>
+            <div><dt>Quiet, purposeful motion</dt><dd>Count-ups and reveals use CSS and one shared IntersectionObserver, and <code>prefers-reduced-motion</code> turns them all off.</dd></div>
           </dl>
           <div class="prose">
-            <p>The visual language borrows from the instrument it&rsquo;s named after. A tachometer&rsquo;s redline marks the point where the engine is pushed too far, so red is used for one thing only: the part of the story the sticker price leaves out. Barlow Condensed gives headlines a dashboard feel, IBM Plex Sans keeps body text and numbers readable, and Plex Mono is reserved for labels and data.</p>
+            <p>Design tokens are CSS custom properties, with no CSS framework. Barlow Condensed carries numbers and headlines like a dashboard, IBM Plex Sans handles the body text, and IBM Plex Mono is reserved for sources and data. Fonts are self-hosted through <code>next/font</code>.</p>
           </div>
         </section>
 
         <section class="sec" id="testing-and-validation" aria-labelledby="testing-and-validation-h">
           <h2 id="testing-and-validation-h">Testing and Validation</h2>
-          <div class="prose">
-            <p>Testing had two questions to answer: does the app work, and are the numbers right? The first has standard tools. The second needed an outside benchmark.</p>
-          </div>
+          <div class="prose"><p>Testing answers two questions: does the math do what the methodology says, and does every screen hold up in every state?</p></div>
           <dl class="stats">
-            <div><dt>Unit tests on the cost model (Vitest)</dt><dd>142</dd></div>
-            <div><dt>Median gap from Edmunds True Cost to Own</dt><dd>6.3%</dd></div>
-            <div><dt>axe-core violations on every page</dt><dd>0</dd></div>
-            <div><dt>Mean System Usability Scale score, 6 testers</dt><dd>84</dd></div>
+            <div><dt>Unit tests, all passing (Vitest)</dt><dd>81</dd></div>
+            <div><dt>Test suites across the logic layer</dt><dd>7</dd></div>
+            <div><dt>Screens captured at 390px and 1440px</dt><dd>16</dd></div>
+            <div><dt>Live APIs, each with a tested fallback</dt><dd>3</dd></div>
           </dl>
-          <h3>Does it work?</h3>
-          <ul class="ticks">
-            <li><span><strong>Unit tests</strong> pin every cost function with hand-checked cases, including edge cases like electric cars (no fuel tax, a higher registration fee), cars past the end of their depreciation data, and ZIP codes on the edge of the RTA district.</span></li>
-            <li><span><strong>End-to-end tests</strong> in Playwright run the search, result and compare flows at phone and desktop sizes on every pull request.</span></li>
-            <li><span><strong>Accessibility checks</strong> run axe-core in CI, plus manual passes with VoiceOver and keyboard only.</span></li>
-            <li><span><strong>Usability sessions</strong> with six Washington drivers: all six found a car and read its 5-year cost without help, and five of six completed a comparison on their first try.</span></li>
-          </ul>
-          <h3>Are the numbers right?</h3>
-          <div class="prose">
-            <p>I compared Redline&rsquo;s estimates with Edmunds&rsquo; True Cost to Own for six popular used cars. A gap of 10% or less counted as agreement, since the two use different data and Redline is tuned to Washington.</p>
-          </div>
           <div class="table-scroll">
             <table class="data">
-              <caption>Redline vs. Edmunds 5-year cost to own. Redline uses Seattle (98105) and 12,000 miles a year.</caption>
-              <thead><tr><th scope="col">Vehicle</th><th scope="col" class="r">Redline</th><th scope="col" class="r">Edmunds</th><th scope="col" class="r">Gap</th><th scope="col">Result</th></tr></thead>
+              <caption>What each Vitest suite covers.</caption>
+              <thead><tr><th scope="col">Suite</th><th scope="col">Covers</th><th scope="col" class="r">Tests</th></tr></thead>
               <tbody>
-                <tr><th scope="row">2019 Honda Civic EX</th><td class="r">$31,500</td><td class="r">$33,200</td><td class="r">&minus;5.1%</td><td><span class="status">Agrees</span></td></tr>
-                <tr><th scope="row">2018 Toyota Camry SE</th><td class="r">$33,900</td><td class="r">$35,100</td><td class="r">&minus;3.4%</td><td><span class="status">Agrees</span></td></tr>
-                <tr><th scope="row">2020 Subaru Outback Premium</th><td class="r">$36,700</td><td class="r">$38,900</td><td class="r">&minus;5.7%</td><td><span class="status">Agrees</span></td></tr>
-                <tr><th scope="row">2016 Ford F-150 XLT</th><td class="r">$47,200</td><td class="r">$44,100</td><td class="r">+7.0%</td><td><span class="status">Agrees</span></td></tr>
-                <tr><th scope="row">2017 BMW 330i</th><td class="r">$43,850</td><td class="r">$40,600</td><td class="r">+8.0%</td><td><span class="status">Agrees</span></td></tr>
-                <tr><th scope="row">2021 Tesla Model 3</th><td class="r">$30,400</td><td class="r">$33,800</td><td class="r">&minus;10.1%</td><td><span class="status warn">Explained</span></td></tr>
+                <tr><th scope="row">Cost model</th><td>Each category, methodology adjustments, year-over-year growth, helpers</td><td class="r">18</td></tr>
+                <tr><th scope="row">Data layer</th><td>Catalog, estimates, the stale MarketCheck price, request validation</td><td class="r">15</td></tr>
+                <tr><th scope="row">NHTSA normalizer</th><td>Complaint categories, recalls, trim matching, recall sentences</td><td class="r">11</td></tr>
+                <tr><th scope="row">View models</th><td>Card bars, chart columns, axis ticks, the gauge angle</td><td class="r">11</td></tr>
+                <tr><th scope="row">Reliability and best value</th><td>Score bands and penalties, the $300 tie rule, the reason text</td><td class="r">9</td></tr>
+                <tr><th scope="row">Share links</th><td>Comparison to URL and back, bad input</td><td class="r">9</td></tr>
+                <tr><th scope="row">Horizon</th><td>Monthly cost, 1-year vs 5-year, biggest category, growth rates</td><td class="r">8</td></tr>
               </tbody>
             </table>
           </div>
-          <div class="prose">
-            <p>The gaps follow a pattern. Redline runs higher on trucks and European cars because Washington gas and repair labor cost more than the national average. It runs lower on the Tesla because Washington electricity is among the cheapest in the country, which a national average misses. Those are the differences Redline exists to capture.</p>
-          </div>
+          <ul class="ticks">
+            <li><span><strong><code>npm run check</code></strong> runs lint, type checking, the tests and a production build in one command.</span></li>
+            <li><span><strong>A screenshot script</strong> captures every screen at phone and desktop width and flags any horizontal overflow.</span></li>
+            <li><span><strong>Mock mode</strong> replays the reference data with an artificial delay, and switches can force the stale-price state, so every state can be reviewed on demand.</span></li>
+            <li><span><strong>Hand checks</strong> compared the model&rsquo;s fuel, tax and registration figures against the EPA rating, the DOR rate lookup and the DOL tab estimator for sample cars.</span></li>
+          </ul>
         </section>
 
         <section class="sec" id="next-steps" aria-labelledby="next-steps-h">
           <h2 id="next-steps-h">Next Steps</h2>
-          <div class="prose">
-            <p>Redline does what it set out to do for Washington buyers. These are the next things I would build, roughly in order of how much they would help.</p>
-          </div>
+          <div class="prose"><p>Redline does what it set out to do for Washington buyers. These are the next things I would build.</p></div>
           <ul class="ticks">
-            <li><span><strong>Financing.</strong> Most used cars are bought with a loan, and interest can add thousands. A loan calculator inside the estimate is the biggest missing piece.</span></li>
-            <li><span><strong>Ranges, not just one number.</strong> Show a likely range, such as $29,800 to $33,400, so people can see how confident each estimate is.</span></li>
-            <li><span><strong>Paste a listing link.</strong> Pull the car, price and mileage straight from a listing URL instead of retyping them.</span></li>
-            <li><span><strong>Battery health for EVs.</strong> Model battery wear and replacement risk, which matters more for a used EV than anything else.</span></li>
-            <li><span><strong>Beyond Washington.</strong> The tax and fee tables are the only Washington-specific layer, so Oregon and Idaho are next.</span></li>
+            <li><span><strong>Financing.</strong> Redline counts everything except the loan payment. Most used cars are financed, so interest is the biggest missing piece.</span></li>
+            <li><span><strong>A bigger catalog.</strong> Grow from popular models to every trim FuelEconomy.gov covers, with risk flags researched for each.</span></li>
+            <li><span><strong>Paste a listing link.</strong> Pull the car, mileage and price straight from a listing instead of typing them in.</span></li>
+            <li><span><strong>Battery health for EVs and hybrids.</strong> Redline already flags hybrid battery risk on older Priuses; EVs need a real model of battery wear.</span></li>
+            <li><span><strong>Beyond Washington.</strong> Only the tax and fee tables are Washington-specific, so Oregon and Idaho are next.</span></li>
           </ul>
           <h3>What I would do differently</h3>
           <div class="prose">
-            <p>I would build the vehicle-matching alias table in the first week instead of the fourth. I put it off because it felt like cleanup, but every other piece of the pipeline depended on it. I would also have run my first usability session with a paper prototype, before any code existed. The two biggest changes testers asked for, showing a monthly figure and moving assumptions beside the result, would have been free to make on paper.</p>
+            <p>I would probe every API&rsquo;s odd behavior before designing around it. NHTSA&rsquo;s HTTP 400 for &ldquo;no results&rdquo; cost me an afternoon of thinking my code was broken. I would also have built the mock data source on day one instead of week three: once it existed, every screen, state and test got easier, and I could design loading and error states without waiting on a real outage.</p>
           </div>
         </section>
       </div>
@@ -285,8 +257,7 @@
 
     <nav class="wrap" aria-label="Previous and next page">
       <div class="pager">
-        <a class="prev" href="users-perspective.html"><span class="label"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M14 8H3M7 4 3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg> Previous</span><strong>User's Perspective</strong></a>
-        <a class="next" href="my-perspective.html"><span class="label">Next <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span><strong>My Perspective</strong></a>
+        <a class="prev" href="users-perspective.html"><span class="label"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M14 8H3M7 4 3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg> Previous</span><strong>User's Perspective</strong></a><a class="next" href="my-perspective.html"><span class="label">Next <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span><strong>My Perspective</strong></a>
       </div>
     </nav>
   </main>

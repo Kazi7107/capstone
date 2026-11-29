@@ -70,8 +70,8 @@
         <section class="sec" id="unglamorous-work" aria-labelledby="unglamorous-work-h">
           <h2 id="unglamorous-work-h">The Unglamorous Work Is the Work</h2>
           <div class="prose">
-            <p>I expected the cost model to be the hard part. It wasn&rsquo;t. The hard part was getting three government datasets to agree on what a &ldquo;2019 Honda Civic EX&rdquo; is. I spent most of week four building a table of trim-name aliases by hand, one mismatch at a time.</p>
-            <p>That week was frustrating, and I kept wanting to skip ahead to the parts I could show people. But when I finally ran the pipeline end to end, the estimates were right because of that table, not because of anything clever in the model. My Data Analytics classes had told me that most of the job is cleaning data. This was the first time I felt it.</p>
+            <p>I expected the cost model to be the hard part. It wasn&rsquo;t. The hard part was making NHTSA&rsquo;s data usable. Owner complaints come back as free-text component names that had to be sorted into categories a buyer understands, recalls needed rewriting into plain sentences, and a decoded VIN had to be matched to the right trim in my catalog.</p>
+            <p>That work was slow, and I kept wanting to skip ahead to the screens I could show people. But the reliability score, the complaint summaries and the risk flags are only as good as those normalizers, so I wrote them as pure functions and tested them like the cost model. My Data Analytics classes had told me that most of the job is cleaning data. This was the first time I felt it.</p>
             <p>I learned that I can stay patient with tedious work when I can see what it&rsquo;s for. Now I try to make that connection visible to myself early, instead of waiting until the payoff arrives.</p>
           </div>
           <div class="carry"><span class="label">I&rsquo;ll carry forward</span><p>Budget real time for data cleaning and matching from the start, and treat it as core work, not overhead.</p></div>
@@ -80,8 +80,8 @@
         <section class="sec" id="trust" aria-labelledby="trust-h">
           <h2 id="trust-h">Trust Beats Polish</h2>
           <div class="prose">
-            <p>In my first usability session, the tester looked at a $31,500 estimate and asked, &ldquo;Okay, but where is that coming from?&rdquo; I had spent days on the layout and the chart. Their first instinct was to doubt the number, and nothing on the screen helped them check it.</p>
-            <p>That question changed my priorities. I added sources and &ldquo;last updated&rdquo; dates to every figure, moved the assumptions next to the result where people could see and change them, and wrote plain-language explanations for each cost. The next round of testers trusted the numbers more, and they also <em>used</em> them more: they started changing assumptions to see what would happen.</p>
+            <p>The first time I showed someone a comparison, they looked at a $30,570 estimate and asked, &ldquo;Okay, but where is that coming from?&rdquo; I had spent days on the layout and the cards. Their first instinct was to doubt the number, and nothing on the screen helped them check it.</p>
+            <p>That question changed my priorities. Every line of the breakdown got a &ldquo;How we got this number&rdquo; sheet with the method, the sources and the date each was pulled. The assumptions moved to the top of the results, where you can see and change them, and I wrote a methodology page in plain English. After that, people trusted the numbers more, and they also <em>used</em> them more: they started changing their ZIP and miles to see what would happen.</p>
             <p>I&rsquo;m someone who likes things to look finished. This project taught me that for a tool people rely on, being able to check the answer matters more than how it looks.</p>
           </div>
           <blockquote class="pull"><p>People don&rsquo;t act on a number they can&rsquo;t check.</p></blockquote>
@@ -91,8 +91,8 @@
         <section class="sec" id="asking" aria-labelledby="asking-h">
           <h2 id="asking-h">Asking Sooner</h2>
           <div class="prose">
-            <p>For almost a week, my depreciation curves made some cars gain value as they got older. I was sure I could find the bug myself, so I kept rewriting the fitting code and didn&rsquo;t mention it at check-ins.</p>
-            <p>When I finally walked a classmate through it, they asked one question about how I was handling cars with very few listings, and the problem was obvious. Sparse models were being fit on a handful of outliers. The fix took an afternoon: fall back to the curve for the vehicle&rsquo;s class when there isn&rsquo;t enough data.</p>
+            <p>For most of a week, my reliability score said the Civic and the Corolla were worse than cars I knew had real problems. I was sure I could tune my way out of it, so I kept adjusting the weights and didn&rsquo;t mention it at check-ins.</p>
+            <p>When I finally walked a classmate through it, they asked one question: &ldquo;Complaints per what?&rdquo; That was the whole bug. Popular cars get more complaints because there are more of them. The fix took an afternoon: count complaints per 10,000 cars sold, on a log scale, and add a separate penalty for engine and transmission trouble.</p>
             <p>I&rsquo;d been treating asking for help as admitting I couldn&rsquo;t do it. What I actually learned is that explaining a problem out loud is one of the fastest debugging tools I have, and that the people around me are generous with their time when I give them the chance.</p>
           </div>
           <div class="carry"><span class="label">I&rsquo;ll carry forward</span><p>If I&rsquo;ve been stuck for more than half a day, I explain the problem to someone, even if I think I&rsquo;m close.</p></div>
@@ -101,7 +101,7 @@
         <section class="sec" id="finishing" aria-labelledby="finishing-h">
           <h2 id="finishing-h">Finishing Is a Skill</h2>
           <div class="prose">
-            <p>By week eight, Redline worked. It took two more weeks before it was finished. Accessibility fixes, empty and error states, the electric-car edge cases, mobile layouts for the compare table, documentation and this portfolio filled that time completely.</p>
+            <p>By week eight, Redline worked. It took two more weeks before it was finished. Empty, loading, error, not-enough-data, stale-price and 404 screens, swipeable cards for phones, fallbacks for when a government API goes down, documentation and this portfolio filled that time completely.</p>
             <p>None of that work was exciting, and all of it was the difference between a demo and something I&rsquo;d hand to a stranger. I used to think of finishing as what happens when you run out of features to build. Now I think of it as its own skill: caring about the parts nobody asks about, because they&rsquo;re the parts someone will run into.</p>
             <p>I&rsquo;m proud of the cost model and the data pipeline. I&rsquo;m most proud that Redline is something a real buyer can use tonight.</p>
           </div>
