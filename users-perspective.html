@@ -34,10 +34,13 @@
   </header>
 
   <main id="main">
-    <header class="page-head wrap">
+    <header class="page-head">
+      <div class="wrap">
       <h1>User's Perspective</h1>
       <p class="subtitle">What Redline does for you when you're shopping for a used car in Washington.</p>
       <p class="page-meta label"><span><b>Page 2 of 5</b></span><span>5 min read</span></p>
+      </div>
+      <div class="head-rule" aria-hidden="true"></div>
     </header>
 
     <div class="doc wrap">
@@ -78,7 +81,7 @@
                     <span class="cbar-total">$43,850</span>
                   </div>
                   <div class="cbar-track">
-                    <div class="segbar" role="group" aria-label="BMW 330i 5-year cost by category">
+                    <div class="segbar" data-reveal role="group" aria-label="BMW 330i 5-year cost by category">
                       <span class="seg dep" style="--w:23.5" tabindex="0" data-tip="Depreciation · $10,300" aria-label="Depreciation, $10,300"><span class="pct">23%</span></span>
                       <span class="seg fuel" style="--w:25.1" tabindex="0" data-tip="Fuel · $11,000" aria-label="Fuel, $11,000"><span class="pct">25%</span></span>
                       <span class="seg ins" style="--w:21.2" tabindex="0" data-tip="Insurance · $9,300" aria-label="Insurance, $9,300"><span class="pct">21%</span></span>
@@ -94,7 +97,7 @@
                     <span class="cbar-total">$31,500</span>
                   </div>
                   <div class="cbar-track" style="--scale:71.8%">
-                    <div class="segbar" role="group" aria-label="Honda Civic 5-year cost by category">
+                    <div class="segbar" data-reveal role="group" aria-label="Honda Civic 5-year cost by category">
                       <span class="seg dep" style="--w:27.0" tabindex="0" data-tip="Depreciation · $8,500" aria-label="Depreciation, $8,500"><span class="pct">27%</span></span>
                       <span class="seg fuel" style="--w:24.9" tabindex="0" data-tip="Fuel · $7,850" aria-label="Fuel, $7,850"><span class="pct">25%</span></span>
                       <span class="seg ins" style="--w:23.5" tabindex="0" data-tip="Insurance · $7,400" aria-label="Insurance, $7,400"><span class="pct">23%</span></span>
@@ -130,6 +133,7 @@
             <div><dt>One 5-year number</dt><dd>Your total cost to own, also shown per month and per year so you can weigh it against your budget.</dd></div>
             <div><dt>A six-cost breakdown</dt><dd>Depreciation, fuel, insurance, maintenance, repairs, and taxes and registration, each with its dollar amount and its share of the total.</dd></div>
             <div><dt>Assumptions you control</dt><dd>Change how far you drive, where you&rsquo;ll register the car, your driver profile or how long you&rsquo;ll keep it, and the number updates instantly.</dd></div>
+            <div><dt>Year-by-year chart</dt><dd>Each car&rsquo;s detail page stacks the cost for every year you own it, with a dashed cap showing how high insurance and repairs could run.</dd></div>
             <div><dt>Side-by-side compare</dt><dd>Put up to three cars on one scale. Redline marks the cheapest car in each category and in total.</dd></div>
             <div><dt>VIN lookup</dt><dd>Paste a VIN and Redline decodes the exact year, model and trim, so the estimate matches the car in the listing.</dd></div>
             <div><dt>Recalls and known issues</dt><dd>Open recalls for that VIN, plus common failures for the model, with the expected repair cost already counted in the total.</dd></div>
@@ -207,7 +211,7 @@
                       <div><span class="big-label">Your 5-year cost to own</span><span class="big">$31,500</span></div>
                       <p class="vs">$525 a month<br>$6,300 a year</p>
                     </div>
-                    <div class="segbar" role="group" aria-label="Civic 5-year cost by category">
+                    <div class="segbar" data-reveal role="group" aria-label="Civic 5-year cost by category">
                       <span class="seg dep" style="--w:27.0" tabindex="0" data-tip="Depreciation · $8,500" aria-label="Depreciation, $8,500"><span class="pct">27%</span></span>
                       <span class="seg fuel" style="--w:24.9" tabindex="0" data-tip="Fuel · $7,850" aria-label="Fuel, $7,850"><span class="pct">25%</span></span>
                       <span class="seg ins" style="--w:23.5" tabindex="0" data-tip="Insurance · $7,400" aria-label="Insurance, $7,400"><span class="pct">23%</span></span>
@@ -273,5 +277,6 @@
       <p class="label"><a href="#main">Back to top <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14V3M4 7l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></p>
     </div>
   </footer>
+  <script src="main.js" defer></script>
 </body>
 </html>
