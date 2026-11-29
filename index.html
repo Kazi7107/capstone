@@ -6,6 +6,7 @@
   <title>Capstone · Redline · Kazim Syed</title>
   <meta name="description" content="Kazim Syed's CSS 496 capstone portfolio for Redline, a web app that shows used car buyers in Washington the true 5-year cost of owning a specific car.">
   <meta name="theme-color" content="#f5f4f0">
+  <meta name="color-scheme" content="light">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141414'/%3E%3Crect x='6' y='20' width='20' height='3' fill='%23c8102e'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -34,8 +35,7 @@
 
   <main id="main">
     <section class="hero wrap" aria-labelledby="hero-title">
-      <p class="label">01 / 05 &middot; Capstone &middot; Project case study</p>
-      <h1 class="hero-title" id="hero-title"><span>Redline</span></h1>
+      <h1 class="hero-title" id="hero-title">Redline</h1>
       <div class="redline" aria-hidden="true"><span class="redline-tag">5-year cost</span></div>
       <div class="hero-grid">
         <p class="hook">What will this car <em>really</em> cost you?</p>
@@ -47,52 +47,206 @@
       <p class="byline label"><span>Kazim Syed</span><span>CSS 496 Capstone</span><span>University of Washington</span><span>Autumn 2026</span></p>
     </section>
 
-    <section class="costs wrap" aria-labelledby="costs-title">
+    <section class="shot wrap" aria-label="The finished Redline app">
+      <figure aria-labelledby="fig1-cap">
+        <div class="device">
+          <div class="device-bar" aria-hidden="true">
+            <span class="device-dots"><i></i><i></i><i></i></span>
+            <span class="device-url">redline-wa.vercel.app/car/2019-honda-civic-ex?zip=98105&amp;miles=12000</span>
+          </div>
+          <div class="app">
+            <div class="app-nav">
+              <span class="brand-mark">Red<span>line</span></span>
+              <ul aria-hidden="true">
+                <li>Search</li>
+                <li class="on">Results</li>
+                <li>Compare<span class="pill">2</span></li>
+                <li>Saved</li>
+              </ul>
+            </div>
+            <div class="app-body">
+              <div class="app-main">
+                <div>
+                  <p class="app-crumb">Search &rsaquo; Honda &rsaquo; Civic &rsaquo; 2019 EX sedan</p>
+                  <p class="app-title">2019 Honda Civic EX</p>
+                  <p class="app-meta"><span>41,200 miles</span><span>Asking $19,800</span><span>Seattle, WA 98105</span><span>VIN 19XFC1F7&hellip;</span></p>
+                </div>
+                <div class="app-figure">
+                  <div>
+                    <span class="big-label">Your 5-year cost to own</span>
+                    <span class="big">$31,500</span>
+                  </div>
+                  <p class="vs">$525 a month &middot; $6,300 a year<br>Sticker price <s>$19,800</s> is <b>63% of the story</b></p>
+                </div>
+                <div class="segbar" role="group" aria-label="5-year cost of a 2019 Honda Civic EX, split into six categories">
+                  <span class="seg dep" style="--w:27.0" tabindex="0" data-tip="Depreciation · $8,500 · 27%" aria-label="Depreciation, $8,500, 27 percent"><span class="pct">27%</span></span>
+                  <span class="seg fuel" style="--w:24.9" tabindex="0" data-tip="Fuel · $7,850 · 25%" aria-label="Fuel, $7,850, 25 percent"><span class="pct">25%</span></span>
+                  <span class="seg ins" style="--w:23.5" tabindex="0" data-tip="Insurance · $7,400 · 23%" aria-label="Insurance, $7,400, 23 percent"><span class="pct">23%</span></span>
+                  <span class="seg mnt" style="--w:9.2" tabindex="0" data-tip="Maintenance · $2,900 · 9%" aria-label="Maintenance, $2,900, 9 percent"><span class="pct">9%</span></span>
+                  <span class="seg rep" style="--w:3.8" tabindex="0" data-tip="Repairs · $1,200 · 4%" aria-label="Repairs, $1,200, 4 percent"><span class="pct">4%</span></span>
+                  <span class="seg tax" style="--w:11.6" tabindex="0" data-tip="Taxes &amp; registration · $3,650 · 12%" aria-label="Taxes and registration, $3,650, 12 percent"><span class="pct">12%</span></span>
+                </div>
+                <div class="table-scroll">
+                  <table>
+                    <caption class="sr-only">5-year cost breakdown for a 2019 Honda Civic EX</caption>
+                    <thead><tr><th scope="col">Category</th><th scope="col" class="r">Per year</th><th scope="col" class="r">5 years</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row"><span class="swatch dep"></span>Depreciation</th><td class="r">$1,700</td><td class="r">$8,500</td></tr>
+                      <tr><th scope="row"><span class="swatch fuel"></span>Fuel</th><td class="r">$1,570</td><td class="r">$7,850</td></tr>
+                      <tr><th scope="row"><span class="swatch ins"></span>Insurance</th><td class="r">$1,480</td><td class="r">$7,400</td></tr>
+                      <tr><th scope="row"><span class="swatch mnt"></span>Maintenance</th><td class="r">$580</td><td class="r">$2,900</td></tr>
+                      <tr><th scope="row"><span class="swatch rep"></span>Repairs</th><td class="r">$240</td><td class="r">$1,200</td></tr>
+                      <tr><th scope="row"><span class="swatch tax"></span>Taxes &amp; registration</th><td class="r">$730</td><td class="r">$3,650</td></tr>
+                    </tbody>
+                    <tfoot><tr><th scope="row">Total</th><td class="r">$6,300</td><td class="r">$31,500</td></tr></tfoot>
+                  </table>
+                </div>
+                <div class="app-actions" aria-hidden="true">
+                  <span class="btn">Add to compare</span>
+                  <span class="btn ghost">Save car</span>
+                  <span class="btn ghost">Copy share link</span>
+                </div>
+              </div>
+              <div class="app-side">
+                <p class="side-title">Your assumptions</p>
+                <div class="field">
+                  <span>Miles per year</span>
+                  <span class="input"><span>12,000</span><small>WA average</small></span>
+                  <span class="range" style="--v:40%" aria-hidden="true"></span>
+                </div>
+                <div class="field">
+                  <span>Where you&rsquo;ll register it</span>
+                  <span class="input"><span>98105 &middot; Seattle</span><small>10.65% tax</small></span>
+                </div>
+                <div class="field">
+                  <span>Driver profile</span>
+                  <span class="input"><span>Age 25&ndash;34, clean record</span></span>
+                </div>
+                <div class="field">
+                  <span>Fuel price</span>
+                  <span class="input"><span>$4.45 / gal regular</span><small>EIA weekly</small></span>
+                </div>
+                <div class="flag">
+                  <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 15 14H1z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M8 6v4M8 11.5v1.2" stroke="currentColor" stroke-width="1.4"/></svg>
+                  <span><b>Known issue:</b> A/C condenser failures on 2016&ndash;2019 Civics. $1,200 is budgeted under repairs.</span>
+                </div>
+                <div class="flag">
+                  <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="m5 8.2 2 2 4-4.2" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+                  <span><b>No open recalls</b> for this VIN (NHTSA, checked today).</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figcaption class="caption" id="fig1-cap"><span class="label">Fig. 01 &middot; A finished Redline result page</span><span class="label">Next.js &middot; Supabase &middot; Vercel</span></figcaption>
+      </figure>
+    </section>
+
+    <section class="band wrap" aria-labelledby="costs-title">
       <div class="section-head">
         <h2 id="costs-title">Six costs.<br>One number.</h2>
         <p>The price on the windshield is only the start. Redline adds up everything you&rsquo;ll pay over five years of ownership, so you can compare cars on what they actually cost you.</p>
       </div>
-      <ol class="cost-list">
-        <li class="is-sticker">
-          <span class="cost-num">00 &middot; not the whole story</span>
-          <span class="cost-name">Sticker price</span>
-          <p>What most listings show you. Only the beginning.</p>
-        </li>
-        <li>
-          <span class="cost-num">01</span>
-          <span class="cost-name">Depreciation</span>
-          <p>The value the car loses while you own it.</p>
-        </li>
-        <li>
-          <span class="cost-num">02</span>
-          <span class="cost-name">Fuel</span>
-          <p>Based on the car&rsquo;s real fuel economy and how far you drive.</p>
-        </li>
-        <li>
-          <span class="cost-num">03</span>
-          <span class="cost-name">Insurance</span>
-          <p>What it costs to keep this specific car covered.</p>
-        </li>
-        <li>
-          <span class="cost-num">04</span>
-          <span class="cost-name">Maintenance &amp; repairs</span>
-          <p>Scheduled service plus the repairs this model tends to need.</p>
-        </li>
-        <li>
-          <span class="cost-num">05</span>
-          <span class="cost-name">Taxes &amp; registration</span>
-          <p>Washington sales tax, fees and yearly registration.</p>
-        </li>
-      </ol>
+      <div class="breakdown">
+        <div class="breakdown-head">
+          <div>
+            <h3>2019 Honda Civic EX</h3>
+            <span class="meta">41,200 miles &middot; asking $19,800 &middot; 12,000 miles a year &middot; registered in Seattle</span>
+          </div>
+          <p class="total"><span class="total-value">$31,500</span><span class="total-sub">5-year cost to own &middot; $525 a month</span></p>
+        </div>
+        <div class="segbar" role="group" aria-label="Civic 5-year cost by category. Exact values are in the table below.">
+          <span class="seg dep" style="--w:27.0" tabindex="0" data-tip="Depreciation · $8,500 · 27%" aria-label="Depreciation, $8,500, 27 percent"><span class="pct">27%</span></span>
+          <span class="seg fuel" style="--w:24.9" tabindex="0" data-tip="Fuel · $7,850 · 25%" aria-label="Fuel, $7,850, 25 percent"><span class="pct">25%</span></span>
+          <span class="seg ins" style="--w:23.5" tabindex="0" data-tip="Insurance · $7,400 · 23%" aria-label="Insurance, $7,400, 23 percent"><span class="pct">23%</span></span>
+          <span class="seg mnt" style="--w:9.2" tabindex="0" data-tip="Maintenance · $2,900 · 9%" aria-label="Maintenance, $2,900, 9 percent"><span class="pct">9%</span></span>
+          <span class="seg rep" style="--w:3.8" tabindex="0" data-tip="Repairs · $1,200 · 4%" aria-label="Repairs, $1,200, 4 percent"><span class="pct">4%</span></span>
+          <span class="seg tax" style="--w:11.6" tabindex="0" data-tip="Taxes &amp; registration · $3,650 · 12%" aria-label="Taxes and registration, $3,650, 12 percent"><span class="pct">12%</span></span>
+        </div>
+        <div class="table-scroll">
+          <table class="legend-table">
+            <caption class="sr-only">The six costs Redline adds up, with the Civic's 5-year amounts</caption>
+            <thead><tr><th scope="col">Cost</th><th scope="col" class="desc">What it covers</th><th scope="col" class="r">5 years</th><th scope="col" class="r">Share</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><span class="swatch dep"></span>Depreciation</th><td class="desc">The value the car loses while you own it.</td><td class="r">$8,500</td><td class="r">27%</td></tr>
+              <tr><th scope="row"><span class="swatch fuel"></span>Fuel</th><td class="desc">Based on the car&rsquo;s real fuel economy and how far you drive.</td><td class="r">$7,850</td><td class="r">25%</td></tr>
+              <tr><th scope="row"><span class="swatch ins"></span>Insurance</th><td class="desc">What it costs to keep this specific car covered.</td><td class="r">$7,400</td><td class="r">23%</td></tr>
+              <tr><th scope="row"><span class="swatch mnt"></span>Maintenance</th><td class="desc">Scheduled service: oil, tires, brakes, fluids.</td><td class="r">$2,900</td><td class="r">9%</td></tr>
+              <tr><th scope="row"><span class="swatch rep"></span>Repairs</th><td class="desc">The unscheduled repairs this model tends to need.</td><td class="r">$1,200</td><td class="r">4%</td></tr>
+              <tr><th scope="row"><span class="swatch tax"></span>Taxes &amp; registration</th><td class="desc">Washington sales tax, fees and yearly registration.</td><td class="r">$3,650</td><td class="r">12%</td></tr>
+            </tbody>
+            <tfoot><tr><th scope="row">Total</th><td class="desc"></td><td class="r">$31,500</td><td class="r">100%</td></tr></tfoot>
+          </table>
+        </div>
+      </div>
     </section>
 
-    <section class="shot wrap" aria-label="App screenshot">
-      <figure>
-        <div class="shot-frame" role="img" aria-label="Placeholder for a screenshot of the Redline app showing a car's 5-year cost breakdown">
-          <p>Screenshot coming soon: the Redline app showing a car&rsquo;s 5-year cost breakdown.</p>
+    <section class="band wrap" aria-labelledby="compare-title">
+      <div class="section-head">
+        <h2 id="compare-title">Cheaper on the lot.<br>Costlier to own.</h2>
+        <p>Two listings a Seattle buyer might see in the same afternoon. The BMW is $1,300 cheaper to buy. Over five years it costs $12,350 more to own.</p>
+      </div>
+      <div class="breakdown">
+        <div class="compare-bars">
+          <div class="cbar" style="--scale:100%">
+            <div class="cbar-head">
+              <div><h3>2017 BMW 330i</h3><span class="meta">58,900 miles &middot; asking $18,500</span></div>
+              <span class="cbar-total">$43,850</span>
+            </div>
+            <div class="cbar-track">
+              <div class="segbar" role="group" aria-label="BMW 330i 5-year cost by category">
+                <span class="seg dep" style="--w:23.5" tabindex="0" data-tip="Depreciation · $10,300 · 23%" aria-label="Depreciation, $10,300"><span class="pct">23%</span></span>
+                <span class="seg fuel" style="--w:25.1" tabindex="0" data-tip="Fuel (premium) · $11,000 · 25%" aria-label="Fuel, $11,000"><span class="pct">25%</span></span>
+                <span class="seg ins" style="--w:21.2" tabindex="0" data-tip="Insurance · $9,300 · 21%" aria-label="Insurance, $9,300"><span class="pct">21%</span></span>
+                <span class="seg mnt" style="--w:10.5" tabindex="0" data-tip="Maintenance · $4,600 · 10%" aria-label="Maintenance, $4,600"><span class="pct">10%</span></span>
+                <span class="seg rep" style="--w:11.9" tabindex="0" data-tip="Repairs · $5,200 · 12%" aria-label="Repairs, $5,200"><span class="pct">12%</span></span>
+                <span class="seg tax" style="--w:7.9" tabindex="0" data-tip="Taxes &amp; registration · $3,450 · 8%" aria-label="Taxes and registration, $3,450"><span class="pct">8%</span></span>
+              </div>
+            </div>
+          </div>
+          <div class="cbar is-winner">
+            <div class="cbar-head">
+              <div><h3>2019 Honda Civic EX</h3><span class="meta">41,200 miles &middot; asking $19,800</span></div>
+              <span class="cbar-total">$31,500</span>
+            </div>
+            <div class="cbar-track" style="--scale:71.8%">
+              <div class="segbar" role="group" aria-label="Honda Civic 5-year cost by category">
+                <span class="seg dep" style="--w:27.0" tabindex="0" data-tip="Depreciation · $8,500 · 27%" aria-label="Depreciation, $8,500"><span class="pct">27%</span></span>
+                <span class="seg fuel" style="--w:24.9" tabindex="0" data-tip="Fuel · $7,850 · 25%" aria-label="Fuel, $7,850"><span class="pct">25%</span></span>
+                <span class="seg ins" style="--w:23.5" tabindex="0" data-tip="Insurance · $7,400 · 23%" aria-label="Insurance, $7,400"><span class="pct">23%</span></span>
+                <span class="seg mnt" style="--w:9.2" tabindex="0" data-tip="Maintenance · $2,900 · 9%" aria-label="Maintenance, $2,900"><span class="pct">9%</span></span>
+                <span class="seg rep" style="--w:3.8" tabindex="0" data-tip="Repairs · $1,200 · 4%" aria-label="Repairs, $1,200"><span class="pct">4%</span></span>
+                <span class="seg tax" style="--w:11.6" tabindex="0" data-tip="Taxes &amp; registration · $3,650 · 12%" aria-label="Taxes and registration, $3,650"><span class="pct">12%</span></span>
+              </div>
+            </div>
+          </div>
         </div>
-        <figcaption><span class="label">Fig. 01 &middot; Redline app</span><span class="label">Next.js &middot; Supabase &middot; Vercel</span></figcaption>
-      </figure>
+        <ul class="legend-row" aria-label="Legend, in bar order">
+          <li><span class="swatch dep"></span>Depreciation</li>
+          <li><span class="swatch fuel"></span>Fuel</li>
+          <li><span class="swatch ins"></span>Insurance</li>
+          <li><span class="swatch mnt"></span>Maintenance</li>
+          <li><span class="swatch rep"></span>Repairs</li>
+          <li><span class="swatch tax"></span>Taxes &amp; registration</li>
+        </ul>
+        <div class="delta-callout">
+          <strong>+$12,350</strong>
+          <p>The BMW&rsquo;s premium fuel, higher insurance and out-of-warranty repair history outweigh its lower price. Both bars share one scale, so the gap you see is the gap you&rsquo;d pay.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band wrap" aria-labelledby="glance-title">
+      <div class="section-head">
+        <h2 id="glance-title">The project</h2>
+        <p>A ten-week build, from the first data pull to a deployed app tested with real Washington buyers.</p>
+      </div>
+      <dl class="facts">
+        <div><dt>Role</dt><dd><strong>Solo build</strong>Research, design, data engineering, front end and testing.</dd></div>
+        <div><dt>Stack</dt><dd><strong>Next.js &middot; Supabase</strong>TypeScript, PostgreSQL and Vercel hosting.</dd></div>
+        <div><dt>Data</dt><dd><strong>Five public sources</strong>EPA, NHTSA, EIA and Washington&rsquo;s DOR and DOL.</dd></div>
+        <div><dt>Coverage</dt><dd><strong>2010&ndash;2024 models</strong>About 19,000 trims, priced for every Washington ZIP code.</dd></div>
+      </dl>
     </section>
 
     <section class="explore" aria-labelledby="explore-title">
@@ -101,54 +255,42 @@
           <h2 id="explore-title">Explore the project</h2>
           <p>Four perspectives on Redline: the buyer who uses it, the developer who built it, what I learned, and the sources behind it.</p>
         </div>
-        <ul class="cards">
-        <li class="card">
-          <a href="users-perspective.html">
-            <span class="card-top"><span class="card-num">02</span><span class="label">Page 02 / 05</span></span>
-            <h3>User's Perspective</h3>
-            <div class="card-body">
-              <p>What Redline is, the problem it solves for you, and the features you get.</p>
-              <span class="card-go">Read page <span class="arrow" aria-hidden="true">&rarr;</span></span>
-            </div>
-          </a>
-        </li>
-        <li class="card">
-          <a href="developers-perspective.html">
-            <span class="card-top"><span class="card-num">03</span><span class="label">Page 03 / 05</span></span>
-            <h3>Developer's Perspective</h3>
-            <div class="card-body">
+        <ul class="page-index">
+          <li>
+            <a href="users-perspective.html">
+              <h3>User's Perspective</h3>
+              <p>What Redline is, the problem it solves for you, and how you use it, step by step.</p>
+              <span class="go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
+            </a>
+          </li>
+          <li>
+            <a href="developers-perspective.html">
+              <h3>Developer's Perspective</h3>
               <p>How Redline was built, from architecture and data to the cost model and testing.</p>
-              <span class="card-go">Read page <span class="arrow" aria-hidden="true">&rarr;</span></span>
-            </div>
-          </a>
-        </li>
-        <li class="card">
-          <a href="my-perspective.html">
-            <span class="card-top"><span class="card-num">04</span><span class="label">Page 04 / 05</span></span>
-            <h3>My Perspective</h3>
-            <div class="card-body">
+              <span class="go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
+            </a>
+          </li>
+          <li>
+            <a href="my-perspective.html">
+              <h3>My Perspective</h3>
               <p>A reflection on what building Redline taught me about myself.</p>
-              <span class="card-go">Read page <span class="arrow" aria-hidden="true">&rarr;</span></span>
-            </div>
-          </a>
-        </li>
-        <li class="card">
-          <a href="annotated-bibliography.html">
-            <span class="card-top"><span class="card-num">05</span><span class="label">Page 05 / 05</span></span>
-            <h3>Annotated Bibliography</h3>
-            <div class="card-body">
+              <span class="go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
+            </a>
+          </li>
+          <li>
+            <a href="annotated-bibliography.html">
+              <h3>Annotated Bibliography</h3>
               <p>The resources behind the project, grouped by theme and annotated.</p>
-              <span class="card-go">Read page <span class="arrow" aria-hidden="true">&rarr;</span></span>
-            </div>
-          </a>
-        </li>
+              <span class="go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
+            </a>
+          </li>
         </ul>
       </div>
     </section>
 
     <nav class="wrap" aria-label="Previous and next page">
       <div class="pager">
-        <a class="next" href="users-perspective.html"><span class="label">Next &rarr;</span><strong>User's Perspective</strong></a>
+        <a class="next" href="users-perspective.html"><span class="label">Next <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span><strong>User's Perspective</strong></a>
       </div>
     </nav>
   </main>
@@ -157,7 +299,7 @@
     <div class="wrap">
       <span class="footer-mark">Red<span>line</span></span>
       <p class="label">Kazim Syed &middot; CSS 496 Capstone &middot; University of Washington &middot; Autumn 2026</p>
-      <p class="label"><a href="#main">Back to top &uarr;</a></p>
+      <p class="label"><a href="#main">Back to top <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14V3M4 7l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></p>
     </div>
   </footer>
 </body>
