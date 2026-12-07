@@ -38,7 +38,7 @@
       <div class="wrap">
       <h1>Annotated Bibliography</h1>
       <p class="subtitle">The resources behind Redline, grouped by theme, with one annotation per theme.</p>
-      <p class="page-meta label"><span><b>Page 5 of 5</b></span><span>19 sources</span><span>APA 7</span></p>
+      <p class="page-meta label"><span><b>Page 5 of 5</b></span><span>20 sources</span><span>APA 7</span></p>
       </div>
       <div class="head-rule" aria-hidden="true"></div>
     </header>
@@ -57,21 +57,24 @@
         <section class="sec" id="cost-and-ownership-data" aria-labelledby="cost-and-ownership-data-h">
           <h2 id="cost-and-ownership-data-h">Cost and Ownership Data</h2>
           <div class="annotation">
-            <p>These sources defined what &ldquo;cost to own&rdquo; means and supplied the numbers no free government API has. AAA&rsquo;s annual <em>Your Driving Costs</em> study set Redline&rsquo;s category structure, and its figures by vehicle class became the insurance, maintenance and repair factors in the cost model. It is also why Redline spreads wear items like tires and brakes over the miles that wear them out instead of dropping them into one year.</p>
-            <p>MarketCheck&rsquo;s listings data gives each trim a typical Washington market value adjusted for mileage, which is where the value-you-lose estimate starts and how Redline notices when an asking price is above market. Edmunds&rsquo; True Cost to Own was the closest existing tool. Studying where it falls short for used cars, mainly national averages and a focus on newer models, clarified what Redline needed to do differently.</p>
+            <p>These sources defined what &ldquo;cost to own&rdquo; means and supplied the numbers no free government API has. AAA&rsquo;s annual <em>Your Driving Costs</em> study set Redline&rsquo;s category structure, and its figures by vehicle class became the maintenance and repair factors in the cost model. It is also why Redline spreads wear items like tires and brakes over the miles that wear them out instead of dropping them into one year.</p>
+            <p>Insurance comes from Bankrate instead. Its Washington full-coverage average ($1,919 a year, pulled February 1, 2026) anchors the midsize range, and the other classes keep their relative spread around it. It is one survey, and other 2026 surveys put the state average closer to $2,175 to $2,323, so Redline shows insurance as a range and says a real quote can differ.</p>
+            <p>Market value comes from a snapshot of Cars.com listings I collected by hand on December 6, 2026: one search per trim, Clean title filter on, within 100 miles of Seattle&rsquo;s 98101, widened to all of Washington when fewer than five cars came up. The median asking price and mileage become each trim&rsquo;s typical market value, adjusted for mileage, which is where the value-you-lose estimate starts and how Redline notices when an asking price is above market. It is a single day&rsquo;s snapshot with small samples, and trims without enough listings still use estimates, so I treat it as a reasonable starting point rather than live data. Edmunds&rsquo; True Cost to Own was the closest existing tool. Studying where it falls short for used cars, mainly national averages and a focus on newer models, clarified what Redline needed to do differently.</p>
           </div>
           <h3 class="sources-title">Sources</h3>
           <ul class="sources" aria-label="Sources for Cost and Ownership Data, APA, alphabetical">
             <li>American Automobile Association. (2025). <em>Your driving costs: 2025 edition</em> [Brochure]. <a href="https://newsroom.aaa.com/wp-content/uploads/2025/09/AAA-Brochure-Your-Driving-Cost-9.2025.pdf">https://newsroom.aaa.com/wp-content/uploads/2025/09/AAA-Brochure-Your-Driving-Cost-9.2025.pdf</a></li>
+            <li>Bankrate. (2026). <em>Average cost of car insurance in Washington</em>. Retrieved February 1, 2026, from <a href="https://www.bankrate.com/insurance/car/average-cost-of-car-insurance-in-washington">https://www.bankrate.com/insurance/car/average-cost-of-car-insurance-in-washington</a></li>
+            <li>Cars.com. (n.d.). <em>Used cars for sale</em> [Search results, Washington listings within 100 miles of 98101]. Retrieved December 6, 2026, from <a href="https://www.cars.com/shopping/results/">https://www.cars.com/shopping/results/</a></li>
             <li>Edmunds. (n.d.). <em>True cost to own (TCO)</em>. Retrieved November 12, 2026, from <a href="https://www.edmunds.com/tco.html">https://www.edmunds.com/tco.html</a></li>
-            <li>MarketCheck. (n.d.). <em>Cars API documentation</em>. Retrieved November 5, 2026, from <a href="https://docs.marketcheck.com/docs/api/cars">https://docs.marketcheck.com/docs/api/cars</a></li>
           </ul>
         </section>
         <section class="sec" id="government-vehicle-data" aria-labelledby="government-vehicle-data-h">
           <h2 id="government-vehicle-data-h">Government Vehicle Data</h2>
           <div class="annotation">
             <p>Public data is what makes the estimates specific to one car in one place. FuelEconomy.gov&rsquo;s web services supply the combined MPG for every trim, looked up live by its EPA id. NHTSA&rsquo;s APIs do the most work: recalls by vehicle, owner complaints sorted into categories for the reliability score, and vPIC to turn a VIN into an exact trim. The EIA&rsquo;s open data API provides Washington&rsquo;s weekly regular gas price, so fuel estimates follow local prices instead of the national average.</p>
-            <p>The Washington sources are where Redline differs most from national tools. The Department of Revenue&rsquo;s sales tax rates and its guidance on the regional transit authority tax, RCW 82.08.020&rsquo;s extra 0.3% tax on motor vehicles, the Department of Licensing&rsquo;s tab fees, and Sound Transit&rsquo;s explanation of the car-tab tax together let Redline compute taxes and registration for any Washington ZIP code. They also explain why two buyers of the same car can owe very different amounts.</p>
+            <p>The Washington sources are where Redline differs most from national tools. The Department of Revenue&rsquo;s sales tax rates and its guidance on the regional transit authority tax, RCW 82.08.020&rsquo;s extra tax on motor vehicles, the Department of Licensing&rsquo;s tab fees, and Sound Transit&rsquo;s explanation of the car-tab tax together let Redline compute taxes and registration for any Washington ZIP code. They also explain why two buyers of the same car can owe very different amounts.</p>
+            <p>ESSB 5801, the 2025 transportation revenue law, is why those numbers changed for 2026. Starting January 1, 2026, it raised the extra motor vehicle sales tax from 0.3% to 0.5% and raised several title and registration fees, including the title service fee ($15 to $18), the title filing fee ($5.50 to $6.50), the registration filing fee ($4.50 to $6) and the renewal service fee ($8 to $11). As the enacted law it is the most authoritative source for these rates, but Redline applies only the changes that touch a used-car purchase, and its registration total is still an approximation that is not yet itemized against the full DOL fee schedule.</p>
           </div>
           <h3 class="sources-title">Sources</h3>
           <ul class="sources" aria-label="Sources for Government Vehicle Data, APA, alphabetical">
@@ -84,19 +87,19 @@
             <li>Washington State Department of Revenue. (n.d.-a). <em>Regional transit authority (RTA) tax</em>. Retrieved October 20, 2026, from <a href="https://dor.wa.gov/taxes-rates/other-taxes/regional-transit-authority-rta-tax">https://dor.wa.gov/taxes-rates/other-taxes/regional-transit-authority-rta-tax</a></li>
             <li>Washington State Department of Revenue. (n.d.-b). <em>Sales &amp; use tax rates</em>. Retrieved October 20, 2026, from <a href="https://dor.wa.gov/taxes-rates/sales-use-tax-rates">https://dor.wa.gov/taxes-rates/sales-use-tax-rates</a></li>
             <li>Washington State Legislature. (n.d.). <em>RCW 82.08.020: Tax imposed: Retail sales</em>. Retrieved October 20, 2026, from <a href="https://app.leg.wa.gov/rcw/default.aspx?cite=82.08.020">https://app.leg.wa.gov/rcw/default.aspx?cite=82.08.020</a></li>
+            <li>Washington State Legislature. (2025). <em>Engrossed Substitute Senate Bill 5801</em> (69th Legislature, 2025 Regular Session). <a href="https://app.leg.wa.gov/billsummary?BillNumber=5801&amp;Year=2025">https://app.leg.wa.gov/billsummary?BillNumber=5801&amp;Year=2025</a></li>
           </ul>
         </section>
         <section class="sec" id="web-development" aria-labelledby="web-development-h">
           <h2 id="web-development-h">Web Development</h2>
           <div class="annotation">
-            <p>These resources shaped how Redline was built and tested. The Next.js documentation guided the App Router structure, the route handlers behind <code>/api/estimate</code> and <code>/api/vin</code>, the data cache and self-hosted fonts. The Supabase documentation covered the schema and the row-level security policies that keep reference tables public-read and cache tables server-only, and Vercel&rsquo;s documentation covered deployment and server-side environment variables.</p>
+            <p>These resources shaped how Redline was built and tested. The Next.js documentation guided the App Router structure, the route handlers behind <code>/api/estimate</code> and <code>/api/vin</code>, the data cache that holds API responses (MPG for 30 days, NHTSA for a day, gas prices for 12 hours) in place of a database, and self-hosted fonts. Vercel&rsquo;s documentation covered deployment and server-side environment variables.</p>
             <p>Quality came from the rest. Vitest made the cost model, normalizers and share links testable on every change, and Playwright powers the script that captures every screen at phone and desktop width. WCAG 2.2 set the accessibility bar, including the rule that red never carries meaning alone, and Nielsen&rsquo;s usability heuristics structured my reviews of each screen and state.</p>
           </div>
           <h3 class="sources-title">Sources</h3>
           <ul class="sources" aria-label="Sources for Web Development, APA, alphabetical">
             <li>Microsoft. (n.d.). <em>Playwright documentation</em>. Retrieved November 3, 2026, from <a href="https://playwright.dev/docs/intro">https://playwright.dev/docs/intro</a></li>
             <li>Nielsen, J. (2024). <em>10 usability heuristics for user interface design</em>. Nielsen Norman Group. <a href="https://www.nngroup.com/articles/ten-usability-heuristics/">https://www.nngroup.com/articles/ten-usability-heuristics/</a></li>
-            <li>Supabase. (n.d.). <em>Supabase documentation</em>. Retrieved October 1, 2026, from <a href="https://supabase.com/docs">https://supabase.com/docs</a></li>
             <li>Vercel. (n.d.-a). <em>Next.js documentation</em>. Retrieved October 1, 2026, from <a href="https://nextjs.org/docs">https://nextjs.org/docs</a></li>
             <li>Vercel. (n.d.-b). <em>Vercel documentation</em>. Retrieved October 1, 2026, from <a href="https://vercel.com/docs">https://vercel.com/docs</a></li>
             <li>Vitest. (n.d.). <em>Getting started</em>. Retrieved October 27, 2026, from <a href="https://vitest.dev/guide/">https://vitest.dev/guide/</a></li>

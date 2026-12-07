@@ -20,4 +20,4 @@ Kazim Syed · B.S. Applied Computing (Data Analytics minor) · CSS 496 Capstone 
 
 Plain HTML and CSS, no framework or build step, hosted on GitHub Pages from `main` (root). Fonts: Barlow Condensed, IBM Plex Sans and IBM Plex Mono via Google Fonts. All styles live in `style.css`; images go in `images/`.
 
-The Redline app itself is a separate project built with Next.js, Supabase and Vercel.
+The Redline app itself is a separate project built with Next.js and Vercel (no database, by design). Live app: https://v0-redline-carcost.vercel.app/
